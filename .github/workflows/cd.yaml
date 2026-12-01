@@ -107,7 +107,7 @@ jobs:
           MOVE_PUBLIC_DATA: '1'
 
       - name: Test website interactions
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' || github.event_name == 'push'
         run: npm run test:interactions
 
       # Deployed as an artifact: much faster than committing the 200k files

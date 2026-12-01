@@ -12,6 +12,7 @@
 import { spawnSync } from 'child_process';
 import fs from 'fs';
 import path from 'path';
+import { validatePublicJson } from './validate-public-json.mjs';
 
 const projectRoot = path.resolve();
 const publicDir = path.join(projectRoot, 'public');
@@ -75,6 +76,8 @@ function runOrExit(cmd, args, env) {
     process.exit(res.status ?? 1);
   }
 }
+
+validatePublicJson(publicDir);
 
 fs.rmSync(lightPublicDir, { recursive: true, force: true });
 fs.mkdirSync(lightPublicDir, { recursive: true });

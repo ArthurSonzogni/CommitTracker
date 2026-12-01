@@ -374,7 +374,8 @@ const avatar = computed(() => githubLogins.value.length && !avatarFailed.value
   : null);
 
 const allRepositories = computed(() => Object.entries(entry.value ?? {})
-  .map(([dirname, [author, review, first, last]]: [string, [number, number, number, number]]) => {
+  .map(([dirname, values]) => {
+    const [author, review, first, last] = values as [number, number, number, number];
     const repository = repositories_json.find(repo => repo.dirname === dirname);
     return {
       dirname,

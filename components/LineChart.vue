@@ -439,7 +439,7 @@ const render = () => {
 
   select(content.value)
     .selectAll(".line")
-    .data(activeSeriesList, (d: Data) => d.label)
+    .data(activeSeriesList, d => (d as Data).label)
     .join(
       enter => {
         const path = enter
@@ -449,17 +449,19 @@ const render = () => {
           .style("stroke", d => colorFor(d))
           .attr("stroke-dasharray", d => d.dashed ? "6 4" : null);
         if (!props.animate) {
-          return path
+          path
             .attr("stroke-width", d => strokeWidthFor(d))
             .attr("d", d => pathFor(d));
+          return path;
         }
-        return path
+        path
           .attr("stroke-width", 0)
           .attr("d", d => valueZero(d.values))
           .transition()
           .duration(500)
           .attr("d", d => pathFor(d))
           .attr("stroke-width", d => strokeWidthFor(d));
+        return path;
       },
 
       update => {

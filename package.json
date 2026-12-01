@@ -10,7 +10,7 @@
     "dev": "node scripts/dev.mjs",
     "generate": "node scripts/generate.mjs",
     "preview": "nuxt preview",
-    "lint": "oxlint --deny-warnings pages components composables plugins utils modules scripts importer app.vue error.vue nuxt.config.ts",
+    "lint": "oxlint --deny-warnings pages components composables plugins utils modules scripts tests importer app.vue error.vue nuxt.config.ts",
     "typecheck": "nuxt typecheck",
     "test:unit": "node --test tests/*.test.mjs",
     "test:interactions": "node scripts/test-interactions.mjs .output/public",
@@ -38,7 +38,7 @@
     "jstat": "^1.9.6",
     "nuxt": "^4.6.2",
     "vue": "^3.5.12",
-    "vue-router": "^4.4.5"
+    "vue-router": "^5.6.0"
   },
   "devDependencies": {
     "@types/d3-array": "^3.2.2",

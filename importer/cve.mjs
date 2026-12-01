@@ -19,6 +19,12 @@ const decodeHtmlEntities = (text) => text
   .replaceAll('&gt;', '>')
   .replaceAll('&amp;', '&');
 
+// Soft time budget so CI runs finish cleanly and push incremental progress
+// before hitting the 60-minute GitHub Actions job timeout (0 disables).
+const START_TIME = Date.now();
+const TIME_BUDGET_MS = Number(process.env.CVE_TIME_BUDGET_MINUTES ?? 45) * 60 * 1000;
+const isOutOfTime = () => TIME_BUDGET_MS > 0 && (Date.now() - START_TIME) >= TIME_BUDGET_MS;
+
 const loadDatabase = () => {
   try {
     const data = JSON.parse(fs.readFileSync('../public/cve/data.json', 'utf8'))
@@ -854,6 +860,10 @@ const augmentFromBugganizer = async (database) => {
 
   let index = 0;
   for(const cve of database) {
+    if (isOutOfTime()) {
+      console.log("Time budget reached in augmentFromBugganizer; stopping cleanly to save progress.");
+      break;
+    }
     console.log("Processing", cve.id);
 
     if (cve.bug == undefined || cve.bug == "n/a") {
@@ -1069,6 +1079,11 @@ const augmentFromGit = async (database) => {
     }
 
     for(const sha in cve.commits) {
+      if (isOutOfTime()) {
+        console.log("Time budget reached in augmentFromGit; stopping cleanly to save progress.");
+        return;
+      }
+
       // Older versions of this script could insert invalid keys like "null".
       if (!/^[0-9a-f]{40}$/.test(sha)) {
         delete cve.commits[sha];
