@@ -35,6 +35,10 @@ const props = defineProps({
   individual: { type: Number, default: 300 },
   developers: { type: Array as PropType<string[]>, default: () => [] },
   min_contributions: { type: Number, default: 0 },
+  dates: {
+    type: Array as PropType<Date[]>,
+    default: () => [new Date("2000-01-01"), new Date()],
+  },
 });
 
 const colorMap = new Map<string, string>();
@@ -42,9 +46,68 @@ for (const repo of repositories) {
   colorMap.set(repo.dirname, repo.color);
 }
 
-const data = shallowRef<BarBucket[]>([]);
+const allData = shallowRef<{ grouping: string; buckets: BarBucket[] }>({
+  grouping: props.grouping,
+  buckets: [],
+});
 const formatter = ref<(v: number) => string>(format(",d"));
 const valueLabel = ref("");
+
+const bucketBounds = (label: string, grouping: string): [number, number] | null => {
+  switch (grouping) {
+    case "decennial": {
+      const year = Math.floor(parseInt(label.slice(0, 4), 10) / 10) * 10;
+      return Number.isFinite(year) ? [Date.UTC(year, 0, 1), Date.UTC(year + 10, 0, 1)] : null;
+    }
+    case "yearly": {
+      const year = parseInt(label.slice(0, 4), 10);
+      return Number.isFinite(year) ? [Date.UTC(year, 0, 1), Date.UTC(year + 1, 0, 1)] : null;
+    }
+    case "quarterly": {
+      const year = parseInt(label.slice(0, 4), 10);
+      const quarter = parseInt(label.slice(5, 6), 10);
+      return Number.isFinite(year) && Number.isFinite(quarter)
+        ? [Date.UTC(year, (quarter - 1) * 3, 1), Date.UTC(year, quarter * 3, 1)]
+        : null;
+    }
+    case "monthly": {
+      const year = parseInt(label.slice(0, 4), 10);
+      const month = parseInt(label.slice(5, 7), 10);
+      return Number.isFinite(year) && Number.isFinite(month)
+        ? [Date.UTC(year, month - 1, 1), Date.UTC(year, month, 1)]
+        : null;
+    }
+  }
+  return null;
+};
+
+const inDateRange = (label: string, grouping: string): boolean => {
+  if (grouping === "forever") return true;
+  const range = props.dates;
+  if (!range || range.length < 2) return true;
+  const from = range[0].getTime();
+  const to = range[1].getTime();
+  if (Number.isNaN(from) || Number.isNaN(to)) return true;
+  const bounds = bucketBounds(label, grouping);
+  if (!bounds) return true;
+  const [start, end] = bounds;
+  // Quarter/date pickers construct local-midnight boundaries while bucket
+  // bounds are UTC. Margin by the local timezone offset so exclusive quarter
+  // ends don't include the next bucket in non-UTC timezones.
+  const margin = Math.max(
+    Math.abs(range[0].getTimezoneOffset()),
+    Math.abs(range[1].getTimezoneOffset()),
+  ) * 60 * 1000;
+  if (to - from <= 2 * margin) {
+    return start <= to && end > from;
+  }
+  return end - from > margin && to - start > margin;
+};
+
+const data = computed<BarBucket[]>(() => {
+  const { grouping, buckets } = allData.value;
+  return buckets.filter((bucket) => inDateRange(bucket.label, grouping));
+});
 
 const quantile = (arr: number[], q: number) => {
   if (arr.length === 0) return 0;
@@ -364,16 +427,19 @@ const refresh = async () => {
     }
   }
 
-  data.value = Object.keys(new_data)
-    .sort()
-    .map((date) => ({
-      label: date,
-      values: new_data[date].map((x) => ({
-        label: graphLabel(x.repo),
-        value: x.value,
-        color: colorMap.get(x.repo) || "gray",
+  allData.value = {
+    grouping: props.grouping,
+    buckets: Object.keys(new_data)
+      .sort()
+      .map((date) => ({
+        label: date,
+        values: new_data[date].map((x) => ({
+          label: graphLabel(x.repo),
+          value: x.value,
+          color: colorMap.get(x.repo) || "gray",
+        })),
       })),
-    }));
+  };
 };
 
 const timeLabel = computed(() => {
@@ -392,6 +458,20 @@ const timeLabel = computed(() => {
   return "";
 });
 
-watch(props, refresh);
+watch(
+  () => [
+    props.repositories,
+    props.grouping,
+    props.what,
+    props.display,
+    props.kind,
+    props.percentile,
+    props.individual,
+    props.developers,
+    props.min_contributions,
+  ],
+  refresh,
+  { deep: true },
+);
 onMounted(refresh);
 </script>

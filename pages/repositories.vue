@@ -110,7 +110,8 @@
             v-if="traitData && traitSeries.length"
             :months="traitData.months"
             :series="traitSeries"
-            from="2017-01"
+            :from="traitFrom"
+            :to="traitTo"
             :highlight-from="`${latestTraitYear}-01`"
             :format="traitMeta.format"
             :axis-format="traitMeta.axisFormat"
@@ -151,7 +152,13 @@
           :kind="kind"
           :developers="developers"
           :min_contributions="min_contributions_enabled ? min_contributions : 0"
+          :dates="dates"
           />
+
+        <!-- The range of time of the chart, sticky at the bottom while scrolling. -->
+        <div class="timeline-bar">
+          <Timeline v-model="dates" />
+        </div>
       </SplitLayout>
     </section>
 
@@ -218,6 +225,7 @@ const {
   individual,
   developers,
   min_contributions,
+  dates,
 } = useUrlState({
   repositories: urlCodecs.csv(DEFAULT_REPOSITORIES),
   what: urlCodecs.enum(
@@ -238,6 +246,7 @@ const {
   individual: urlCodecs.number(300, { min: 1, max: 1000, integer: true }),
   developers: urlCodecs.csv([]),
   min_contributions: urlCodecs.number(0, { min: 0, integer: true }),
+  dates: urlCodecs.dateRange("2000-01-01"),
 });
 
 const what_options = [
@@ -304,6 +313,16 @@ watch(isTraitMetric, active => {
 
 const repoColor = new Map(repositoriesJson.map(r => [r.dirname, r.color]));
 const latestTraitYear = computed(() => traitData.value?.months.at(-1)?.slice(0, 4) ?? "2026");
+const formatYearMonth = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+const traitFrom = computed(() => {
+  const from = formatYearMonth(dates.value[0]);
+  return from > "2017-01" ? from : "2017-01";
+});
+const traitTo = computed(() => {
+  const [from, to] = dates.value;
+  return formatYearMonth(to.getTime() > from.getTime() ? new Date(to.getTime() - 1) : to);
+});
 
 const integer = new Intl.NumberFormat("en", { maximumFractionDigits: 0 });
 const pct1 = (v: number) => `${(v * 100).toFixed(1)}%`;
@@ -421,6 +440,17 @@ const traitRows = computed(() => {
 .setting-slider,
 .setting-developers {
   flex-basis: 100%;
+}
+
+.timeline-bar {
+  backdrop-filter: saturate(180%) blur(12px);
+  background-color: color-mix(in srgb, var(--surface) 88%, transparent);
+  border-top: 1px solid var(--line);
+  bottom: 0;
+  margin-top: 1rem;
+  padding: 1.75rem 0 0.5rem;
+  position: sticky;
+  z-index: 2;
 }
 
 .culture-panel {

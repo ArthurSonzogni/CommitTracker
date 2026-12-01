@@ -691,6 +691,26 @@ const tests = [
     `,
   },
   {
+    name: 'repositories: timeline filters date range',
+    url: 'repositories?what=per_contributor&grouping=monthly&display=individual&kind=review&individual=10',
+    run: `
+      const labels = () => [...document.querySelectorAll('.histogram .line .left')].map(e => e.textContent.trim());
+      await __t.until(() => labels().length > 24, 25000);
+      const beforeCount = labels().length;
+      const toggle = document.querySelector('.timeline .toggle');
+      const rect = toggle.getBoundingClientRect();
+      const inView = rect.top >= 0 && rect.bottom <= window.innerHeight;
+      toggle.click();
+      await __t.until(() => document.querySelector('.timeline .quarter-year-label'), 5000);
+      __t.byText('.timeline .quarter-year-label', '2024').click();
+      const filtered = await __t.until(() => {
+        const l = labels();
+        return l.length === 12 && l[0] === '2024-01' && l[11] === '2024-12' && location.search.includes('dates=');
+      }, 10000);
+      return { ok: inView && !!filtered, detail: 'before=' + beforeCount + ' after=' + labels().length + ' inView=' + inView + ' url=' + decodeURIComponent(location.search) };
+    `,
+  },
+  {
     name: 'repositories: mobile filters fold into a summary',
     url: 'repositories',
     mobile: true,

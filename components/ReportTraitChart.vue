@@ -1,7 +1,7 @@
 <template>
   <div ref="root" class="trait-chart" @mouseleave="hover = null">
     <svg
-      v-if="width > 0 && lines.length"
+      v-if="width > 0 && shown.length && lines.length"
       :viewBox="`0 0 ${width} ${HEIGHT}`"
       :height="HEIGHT"
       role="img"
@@ -51,7 +51,7 @@
         @mousemove="onMove" />
     </svg>
 
-    <div v-if="hover !== null" class="chart-tip" :style="tipStyle">
+    <div v-if="hover !== null && shown[hover]" class="chart-tip" :style="tipStyle">
       <div class="tip-title">{{ monthLabel(shown[hover]) }}</div>
       <div v-for="line in lines" :key="line.label">
         <span class="swatch" :style="{ background: line.color }" />
@@ -77,6 +77,7 @@ const props = withDefaults(defineProps<{
   months: string[];
   series: TraitSeries[];
   from?: string;
+  to?: string;
   highlightFrom?: string;
   format?: (v: number) => string;
   axisFormat?: (v: number) => string;
@@ -107,14 +108,20 @@ onBeforeUnmount(() => observer?.disconnect());
 
 const start = computed(() => {
   const idx = props.months.findIndex(m => m >= props.from);
-  return idx >= 0 ? idx : 0;
+  return idx >= 0 ? idx : props.months.length;
 });
-const shown = computed(() => props.months.slice(start.value));
+const end = computed(() => {
+  if (!props.to) return props.months.length;
+  let idx = props.months.length;
+  while (idx > start.value && props.months[idx - 1] > props.to) idx--;
+  return idx;
+});
+const shown = computed(() => props.months.slice(start.value, end.value));
 const highlightIndex = computed(() => shown.value.findIndex(m => m >= props.highlightFrom));
 
 const lines = computed(() => props.series.map(s => ({
   ...s,
-  values: s.values.slice(start.value),
+  values: s.values.slice(start.value, end.value),
 })));
 
 const niceStep = (range: number, maxTicks = 6) => {
