@@ -227,13 +227,13 @@ const onKeydown = (index: number, event: KeyboardEvent) => {
   align-items: center;
   display: flex;
   min-height: 1.5rem;
-  padding: 0.6rem 0;
+  padding: var(--space-8) 0;
   touch-action: none;
   width: 100%;
 }
 
 .ui-slider.has-ticks {
-  padding-bottom: 1.6rem;
+  padding-bottom: var(--space-24);
 }
 
 .ui-slider-track {
@@ -316,7 +316,7 @@ const onKeydown = (index: number, event: KeyboardEvent) => {
   color: var(--ink);
   font-size: 0.7rem;
   font-variant-numeric: tabular-nums;
-  padding: 0 0.4rem;
+  padding: 0 var(--space-8);
   white-space: nowrap;
 }
 
@@ -333,7 +333,7 @@ const onKeydown = (index: number, event: KeyboardEvent) => {
   font-variant-numeric: tabular-nums;
   font-weight: 500;
   left: 50%;
-  padding: 0.2rem 0.45rem;
+  padding: var(--space-4) var(--space-8);
   pointer-events: none;
   position: absolute;
   transform: translateX(-50%);
@@ -345,7 +345,7 @@ const onKeydown = (index: number, event: KeyboardEvent) => {
   border-top-color: var(--tooltip-bg);
   content: "";
   left: 50%;
-  margin-left: -4px;
+  margin-left: calc(-1 * var(--space-4));
   position: absolute;
   top: 100%;
 }

@@ -52,12 +52,12 @@
         </div>
       </template>
       <template v-else>
-        <div class="skeleton" style="height: 1.5rem; width: 14rem; margin-bottom: 0.6rem;" aria-hidden="true" />
-        <div class="skeleton" style="height: 1rem; width: 24rem; max-width: 100%; margin-bottom: 1.5rem;" aria-hidden="true" />
+        <div class="skeleton" style="height: 1.5rem; width: 14rem; margin-bottom: var(--space-8);" aria-hidden="true" />
+        <div class="skeleton" style="height: 1rem; width: 24rem; max-width: 100%; margin-bottom: var(--space-24);" aria-hidden="true" />
         <div class="highlights" aria-hidden="true">
           <div v-for="col in 3" :key="col" class="highlight">
-            <div class="skeleton" style="height: 1rem; width: 8rem; margin-bottom: 0.85rem;" />
-            <div v-for="row in 5" :key="row" class="skeleton" style="height: 1.65rem; margin-bottom: 0.35rem;" />
+            <div class="skeleton" style="height: 1rem; width: 8rem; margin-bottom: var(--space-12);" />
+            <div v-for="row in 5" :key="row" class="skeleton" style="height: 1.65rem; margin-bottom: var(--space-4);" />
           </div>
         </div>
       </template>
@@ -113,12 +113,12 @@ const barWidth = (count: number, ranking: Ranking) => {
 
 <style scoped>
 .highlights-section {
-  padding: 0 var(--gutter) 4rem;
+  padding: 0 var(--gutter) var(--space-64);
 }
 
 @media (min-width: 769px) {
   .highlights-section {
-    padding: 0 var(--gutter) 4rem;
+    padding: 0 var(--gutter) var(--space-64);
   }
 }
 
@@ -127,13 +127,13 @@ const barWidth = (count: number, ranking: Ranking) => {
   font-size: 1.15rem;
   font-weight: 640;
   letter-spacing: -0.02em;
-  margin-bottom: 0.2rem;
+  margin-bottom: var(--space-4);
 }
 
 .highlights-lede {
   color: var(--muted);
   font-size: 0.9rem;
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-16);
 }
 
 .is-up,
@@ -158,7 +158,7 @@ const barWidth = (count: number, ranking: Ranking) => {
   border-bottom: 1px solid var(--line);
   border-right: 1px solid var(--line);
   margin: 0 -1px -1px 0;
-  padding: 1.1rem 1.35rem;
+  padding: var(--space-16) var(--space-24);
 }
 
 .highlight.is-reviewers {
@@ -175,7 +175,7 @@ const barWidth = (count: number, ranking: Ranking) => {
   font-size: 0.72rem;
   font-weight: 560;
   letter-spacing: 0.04em;
-  margin-bottom: 0.55rem;
+  margin-bottom: var(--space-8);
   text-transform: uppercase;
 }
 
@@ -183,7 +183,7 @@ const barWidth = (count: number, ranking: Ranking) => {
   counter-reset: rank;
    display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: var(--space-4);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -195,8 +195,8 @@ const barWidth = (count: number, ranking: Ranking) => {
   border-radius: var(--radius-sm);
   counter-increment: rank;
   display: flex;
-  gap: 0.5rem;
-  padding: 0.25rem 0.45rem;
+  gap: var(--space-8);
+  padding: var(--space-4) var(--space-8);
 }
 
 .highlight li::before {

@@ -158,7 +158,7 @@ onBeforeUnmount(() => {
   font-size: 0.875rem;
   font-weight: 600;
   left: 0.75rem;
-  padding: 0.5rem 0.9rem;
+  padding: var(--space-8) var(--space-16);
   position: fixed;
   top: -100%;
   z-index: 100;

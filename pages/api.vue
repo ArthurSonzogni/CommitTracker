@@ -109,7 +109,7 @@
         <ul>
           <li>
             <code>repo</code> is one of:
-            <span class="tags" style="display: inline-flex; flex-wrap: wrap; gap: 0.5rem; vertical-align: middle; margin-left: 0.5rem;">
+            <span class="tags" style="display: inline-flex; flex-wrap: wrap; gap: var(--space-8); vertical-align: middle; margin-left: var(--space-8);">
               <span class="tag" v-for="repo in sortedRepos" :key="repo">{{ repo }}</span>
             </span>
           </li>

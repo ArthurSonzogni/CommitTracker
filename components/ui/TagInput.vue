@@ -152,13 +152,13 @@ const onKeydown = (event: KeyboardEvent) => {
   cursor: text;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.3rem;
+  gap: var(--space-4);
   min-height: 2.25rem;
-  padding: 0.2rem 0.4rem;
+  padding: var(--space-4) var(--space-8);
 }
 
 .taginput-container .tag {
-  gap: 0.25rem;
+  gap: var(--space-4);
   margin: 0;
 }
 
@@ -203,7 +203,7 @@ const onKeydown = (event: KeyboardEvent) => {
 }
 
 .dropdown-header {
-  padding: 0.5rem 0.75rem;
+  padding: var(--space-8) var(--space-12);
 }
 
 .dropdown-item {

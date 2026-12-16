@@ -51,7 +51,7 @@ watch(() => props.active, async () => {
   list-style: none;
   margin: 0;
   overflow-y: auto;
-  padding: 0.4rem;
+  padding: var(--space-8);
 }
 
 .search-group {
@@ -59,7 +59,7 @@ watch(() => props.active, async () => {
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.05em;
-  padding: 0.6rem 0.6rem 0.3rem;
+  padding: var(--space-8) var(--space-8) var(--space-4);
   text-transform: uppercase;
 }
 
@@ -70,8 +70,8 @@ watch(() => props.active, async () => {
   cursor: pointer;
   display: flex;
   font-size: 0.9rem;
-  gap: 0.6rem;
-  padding: 0.5rem 0.6rem;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-8);
 }
 
 .search-item.is-active {
@@ -102,7 +102,7 @@ watch(() => props.active, async () => {
 
 .search-empty {
   color: var(--muted);
-  padding: 1.5rem;
+  padding: var(--space-24);
   text-align: center;
 }
 </style>

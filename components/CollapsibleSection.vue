@@ -49,7 +49,7 @@ const { copied, share } = useShareLink({
 
 <style scoped>
 .collapsible-section {
-  margin-top: 3rem;
+  margin-top: var(--space-48);
   scroll-margin-top: 4.5rem;
 }
 
@@ -61,7 +61,7 @@ const { copied, share } = useShareLink({
   cursor: pointer;
   display: inline-flex;
   font: inherit;
-  gap: 0.4rem;
+  gap: var(--space-8);
   padding: 0;
 }
 
@@ -72,7 +72,7 @@ const { copied, share } = useShareLink({
 h2 {
   align-items: center;
   display: flex;
-  gap: 0.25rem;
+  gap: var(--space-4);
 }
 
 .section-note {
@@ -81,8 +81,8 @@ h2 {
   color: var(--ink-2);
   font-size: 0.75rem;
   font-weight: 600;
-  margin-left: 0.5rem;
-  padding: 0.15rem 0.6rem;
+  margin-left: var(--space-8);
+  padding: 0.15rem var(--space-8);
 }
 
 .section-link {
@@ -93,7 +93,7 @@ h2 {
   color: var(--muted);
   cursor: pointer;
   display: inline-flex;
-  padding: 0.3rem;
+  padding: var(--space-4);
 }
 
 .section-link:hover {

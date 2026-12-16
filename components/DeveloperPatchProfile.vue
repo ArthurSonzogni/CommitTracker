@@ -309,14 +309,14 @@ const trendAxisFormat = (v: number) => intFmt.format(v);
 <style scoped>
 .patch-profile {
   display: grid;
-  gap: 1.25rem;
+  gap: var(--space-24);
 }
 
 .profile-controls {
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1rem;
+  gap: var(--space-8) var(--space-16);
 }
 
 .profile-note {
@@ -330,13 +330,13 @@ const trendAxisFormat = (v: number) => intFmt.format(v);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   display: grid;
-  gap: 0.7rem;
-  padding: 1rem 1.15rem;
+  gap: var(--space-12);
+  padding: var(--space-16) var(--space-16);
 }
 
 .hist-grid {
   display: grid;
-  gap: 1rem;
+  gap: var(--space-16);
   grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
 }
 
@@ -349,13 +349,13 @@ const trendAxisFormat = (v: number) => intFmt.format(v);
 
 .hist-rows {
   display: grid;
-  gap: 0.45rem;
+  gap: var(--space-8);
 }
 
 .hist-row {
   align-items: center;
   display: grid;
-  gap: 0.65rem;
+  gap: var(--space-12);
   grid-template-columns: 4.5rem minmax(0, 1fr);
 }
 
@@ -368,13 +368,13 @@ const trendAxisFormat = (v: number) => intFmt.format(v);
 
 .hist-bars {
   display: grid;
-  gap: 0.2rem;
+  gap: var(--space-4);
 }
 
 .hist-bar-line {
   align-items: center;
   display: grid;
-  gap: 0.45rem;
+  gap: var(--space-8);
   grid-template-columns: minmax(0, 1fr) 2.5rem;
 }
 
@@ -406,14 +406,14 @@ const trendAxisFormat = (v: number) => intFmt.format(v);
   display: flex;
   flex-wrap: wrap;
   font-size: 0.8rem;
-  gap: 0.35rem 1rem;
+  gap: var(--space-4) var(--space-16);
 }
 
 .legend-line {
   border-radius: 2px;
   display: inline-block;
   height: 3px;
-  margin-right: 0.35rem;
+  margin-right: var(--space-4);
   vertical-align: middle;
   width: 14px;
 }

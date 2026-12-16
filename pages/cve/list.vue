@@ -705,7 +705,7 @@ h3 {
 }
 
 .cve-group {
-  padding-bottom: 2rem;
+  padding-bottom: var(--space-32);
 }
 
 /* On narrow screens, put the CVE id above its description. */
@@ -722,7 +722,7 @@ h3 {
   .cve-description .tag {
     height: auto;
     margin-left: 0 !important;
-    margin-right: 0.5rem;
+    margin-right: var(--space-8);
     white-space: normal;
   }
 }

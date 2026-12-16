@@ -272,14 +272,14 @@ watch(strip, (element) => {
  * center on the slider track rather than on track + tick labels. */
 .slider-row > .toggle,
 .slider-row > .timeline-actions {
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-16);
 }
 
 .timeline-actions {
   align-items: center;
   display: flex;
   flex-shrink: 0;
-  gap: 0.5rem;
+  gap: var(--space-8);
 }
 
 .slider-box {
@@ -316,9 +316,9 @@ watch(strip, (element) => {
 
 .quarter-strip {
   display: flex;
-  gap: 0.75rem;
+  gap: var(--space-12);
   overflow-x: auto;
-  padding: 3px 3px 0.25rem;
+  padding: var(--space-4) var(--space-4) var(--space-4);
   scrollbar-width: thin;
 }
 
@@ -336,7 +336,7 @@ watch(strip, (element) => {
   color: var(--muted);
   cursor: pointer;
   font-size: 0.75rem;
-  padding: 0 0.2rem;
+  padding: 0 var(--space-4);
 }
 
 .quarter-year-label:hover {
@@ -351,7 +351,7 @@ watch(strip, (element) => {
   cursor: pointer;
   font-size: 0.75rem;
   min-width: 2.1rem;
-  padding: 0.2rem 0;
+  padding: var(--space-4) 0;
 }
 
 .quarter-cell:hover:not(:disabled) {

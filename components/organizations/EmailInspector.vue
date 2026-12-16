@@ -146,21 +146,21 @@ const fmtInt = (n: number) => intFmt.format(n);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-xs);
-  padding: 1.25rem 1.35rem;
+  padding: var(--space-24) var(--space-24);
 }
 
 .inspector-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: var(--space-12);
   flex-wrap: wrap;
 }
 
 .inspector-title-wrap {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: var(--space-8);
   min-width: 0;
 }
 
@@ -192,8 +192,8 @@ const fmtInt = (n: number) => intFmt.format(n);
 .commits-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
-  padding: 0.34rem 0.7rem;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-12);
   border-radius: var(--radius-sm);
   font-size: 0.83rem;
   font-weight: 500;
@@ -211,8 +211,8 @@ const fmtInt = (n: number) => intFmt.format(n);
 .inspector-section {
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
-  padding-top: 0.85rem;
+  gap: var(--space-8);
+  padding-top: var(--space-12);
   border-top: 1px solid var(--line);
 }
 
@@ -230,14 +230,14 @@ const fmtInt = (n: number) => intFmt.format(n);
 .domain-strip {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: var(--space-8);
 }
 
 .domain-chip {
   display: inline-flex;
   align-items: baseline;
-  gap: 0.35rem;
-  padding: 0.22rem 0.6rem;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-8);
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--surface-sunken);
@@ -279,7 +279,7 @@ const fmtInt = (n: number) => intFmt.format(n);
   text-transform: none;
   letter-spacing: 0;
   cursor: pointer;
-  padding: 0.12rem 0.4rem;
+  padding: 0.12rem var(--space-8);
   border-radius: var(--radius-sm);
 }
 
@@ -293,7 +293,7 @@ const fmtInt = (n: number) => intFmt.format(n);
   padding: 0;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 0.15rem 1rem;
+  gap: 0.15rem var(--space-16);
 }
 
 .email-item {
@@ -302,7 +302,7 @@ const fmtInt = (n: number) => intFmt.format(n);
 
 .email-pill {
   display: block;
-  padding: 0.25rem 0.45rem;
+  padding: var(--space-4) var(--space-8);
   border-radius: var(--radius-sm);
   color: var(--ink);
   font-family: var(--font-mono);
@@ -328,7 +328,7 @@ const fmtInt = (n: number) => intFmt.format(n);
 .drawer-actions {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--space-8);
   flex-wrap: wrap;
 }
 
@@ -338,7 +338,7 @@ const fmtInt = (n: number) => intFmt.format(n);
   font-size: 0.82rem;
   font-weight: 500;
   cursor: pointer;
-  padding: 0.35rem 0.75rem;
+  padding: var(--space-4) var(--space-12);
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 

@@ -525,7 +525,7 @@ watch(repositories, refresh);
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 1rem;
+  gap: var(--space-16);
   flex-wrap: wrap;
 }
 
@@ -551,8 +551,8 @@ watch(repositories, refresh);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.6rem;
-  padding: 2.75rem 1.5rem;
+  gap: var(--space-8);
+  padding: var(--space-48) var(--space-24);
   border: 1px dashed var(--line-strong);
   border-radius: var(--radius-lg);
   color: var(--muted);
@@ -563,7 +563,7 @@ watch(repositories, refresh);
 .workspace {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 290px;
-  gap: 1.15rem;
+  gap: var(--space-16);
   align-items: stretch;
 }
 
@@ -580,7 +580,7 @@ watch(repositories, refresh);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-xs);
-  padding: 0.75rem;
+  padding: var(--space-12);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -650,7 +650,7 @@ watch(repositories, refresh);
   background: var(--surface);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
-  padding: 0.45rem 0.7rem;
+  padding: var(--space-8) var(--space-12);
   box-shadow: var(--shadow-lg);
   min-width: 170px;
 }
@@ -658,7 +658,7 @@ watch(repositories, refresh);
 .tooltip-title {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: var(--space-8);
   font-size: 0.86rem;
   font-weight: 650;
   color: var(--ink);
@@ -700,7 +700,7 @@ watch(repositories, refresh);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.75rem 0.9rem;
+  padding: var(--space-12) var(--space-16);
   border-bottom: 1px solid var(--line);
   font-size: 0.78rem;
   font-weight: 600;
@@ -716,7 +716,7 @@ watch(repositories, refresh);
 .selector-list {
   flex: 1;
   overflow-y: auto;
-  padding: 0.35rem;
+  padding: var(--space-4);
   display: flex;
   flex-direction: column;
   gap: 0.12rem;
@@ -725,9 +725,9 @@ watch(repositories, refresh);
 .selector-item {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--space-8);
   width: 100%;
-  padding: 0.4rem 0.6rem;
+  padding: var(--space-8) var(--space-8);
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;
@@ -777,7 +777,7 @@ watch(repositories, refresh);
 }
 
 .selector-empty {
-  padding: 1.5rem 0.75rem;
+  padding: var(--space-24) var(--space-12);
   text-align: center;
   color: var(--muted);
   font-size: 0.85rem;

@@ -144,7 +144,7 @@ const toggle = () => {
 .node-row {
   display: flex;
   align-items: center;
-  padding: 4px 8px;
+  padding: var(--space-4) var(--space-8);
   cursor: pointer;
   border-radius: 4px;
 }
@@ -161,7 +161,7 @@ const toggle = () => {
 }
 
 .node-name {
-  margin-left: 4px;
+  margin-left: var(--space-4);
   white-space: nowrap;
 }
 
@@ -170,7 +170,7 @@ const toggle = () => {
 }
 
 .node-reward {
-  margin-left: 10px;
+  margin-left: var(--space-12);
   color: var(--tag-success-ink, #28a745);
   font-weight: bold;
   width: 100px;
@@ -187,8 +187,8 @@ const toggle = () => {
   margin-left: 174px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 8px 0;
+  gap: var(--space-4);
+  padding: var(--space-8) 0;
 }
 
 .cve-item {
@@ -198,7 +198,7 @@ const toggle = () => {
 .cve-reward {
   color: var(--ink);
   font-weight: bold;
-  margin-right: 8px;
+  margin-right: var(--space-8);
 }
 
 .cve-link {
@@ -210,7 +210,7 @@ const toggle = () => {
 }
 
 .node-children {
-  margin-left: 18px;
-  padding-left: 4px;
+  margin-left: var(--space-16);
+  padding-left: var(--space-4);
 }
 </style>

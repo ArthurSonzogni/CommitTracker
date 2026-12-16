@@ -1425,7 +1425,7 @@ watch(
   display: inline-block;
   font-size: 0.78rem;
   font-weight: 600;
-  padding: 0.1rem 0.55rem;
+  padding: 0.1rem var(--space-8);
 }
 
 .status-pill.is-growing {
@@ -1483,7 +1483,7 @@ watch(
   border-bottom: 1px solid var(--line);
   border-right: 1px solid var(--line);
   margin: 0 -1px -1px 0;
-  padding: 0.9rem 1rem;
+  padding: var(--space-16) var(--space-16);
 }
 
 .figure-label {
@@ -1513,8 +1513,8 @@ watch(
   border-bottom: 1px solid transparent;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem 1rem;
-  padding: 0.5rem 0;
+  gap: var(--space-8) var(--space-16);
+  padding: var(--space-8) 0;
   position: sticky;
   top: 0;
   transition: border-color 0.15s, box-shadow 0.15s;
@@ -1529,7 +1529,7 @@ watch(
 .scope-developers {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.3rem;
+  gap: var(--space-4);
 }
 
 .treemap-crosslink {
@@ -1540,9 +1540,9 @@ watch(
   display: inline-flex;
   font-size: 0.78rem;
   font-weight: 550;
-  gap: 0.3rem;
+  gap: var(--space-4);
   margin-left: auto;
-  padding: 0.2rem 0.65rem;
+  padding: var(--space-4) var(--space-12);
   text-decoration: none;
   transition: border-color 0.14s, color 0.14s, background 0.14s;
 }
@@ -1573,8 +1573,8 @@ watch(
   border-radius: 999px;
   display: inline-flex;
   font-size: 0.85rem;
-  gap: 0.25rem;
-  padding: 0 0.2rem 0 0.6rem;
+  gap: var(--space-4);
+  padding: 0 var(--space-4) 0 var(--space-8);
 }
 
 .developer-chip button {
@@ -1584,7 +1584,7 @@ watch(
   cursor: pointer;
   font-size: 1rem;
   line-height: 1;
-  padding: 0.1rem 0.3rem;
+  padding: 0.1rem var(--space-4);
 }
 
 .disclaimer {
@@ -1594,9 +1594,9 @@ watch(
   color: var(--ink-2);
   display: flex;
   font-size: 0.875rem;
-  gap: 0.4rem;
-  margin-bottom: 1rem;
-  padding: 0.6rem 0.8rem;
+  gap: var(--space-8);
+  margin-bottom: var(--space-16);
+  padding: var(--space-8) var(--space-12);
 }
 
 .scope-tag {
@@ -1605,15 +1605,15 @@ watch(
   color: var(--ink-2);
   font-size: 0.75rem;
   font-weight: 600;
-  margin-right: 0.4rem;
-  padding: 0.1rem 0.55rem;
+  margin-right: var(--space-8);
+  padding: 0.1rem var(--space-8);
 }
 
 .developer-controls {
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: var(--space-12);
 }
 
 .developer-input {
@@ -1633,18 +1633,18 @@ watch(
   border-bottom: 1px solid var(--line);
   border-right: 1px solid var(--line);
   margin: 0 -1px -1px 0;
-  padding: 0.75rem 1rem;
+  padding: var(--space-12) var(--space-16);
 }
 
 .developer-card-meta {
   color: var(--ink-2);
   font-size: 0.85rem;
-  margin-top: 0.25rem;
+  margin-top: var(--space-4);
 }
 
 .ownership-treemaps {
   display: grid;
-  gap: 1rem;
+  gap: var(--space-16);
   grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
 }
 
@@ -1652,7 +1652,7 @@ watch(
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1rem;
+  gap: var(--space-8) var(--space-16);
   justify-content: space-between;
 }
 
@@ -1660,7 +1660,7 @@ watch(
   border-radius: 2px;
   display: inline-block;
   height: 0.7rem;
-  margin-right: 0.4rem;
+  margin-right: var(--space-8);
   width: 0.7rem;
 }
 
@@ -1670,7 +1670,7 @@ watch(
 
 .yearly-bars-grid {
   display: grid;
-  gap: 0 2rem;
+  gap: 0 var(--space-32);
   grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
 }
 

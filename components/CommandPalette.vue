@@ -107,7 +107,7 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onGlobalKeydown));
   margin: 0;
   max-height: none;
   max-width: none;
-  padding: 12vh 1rem 1rem;
+  padding: 12vh var(--space-16) var(--space-16);
   width: 100%;
 }
 
@@ -139,8 +139,8 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onGlobalKeydown));
   align-items: center;
   border-bottom: 1px solid var(--line);
   display: flex;
-  gap: 0.6rem;
-  padding: 0 1rem;
+  gap: var(--space-8);
+  padding: 0 var(--space-16);
 }
 
 .palette-input-icon {
@@ -170,8 +170,8 @@ kbd {
   color: var(--muted);
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  margin-right: 0.2rem;
-  padding: 0.05rem 0.35rem;
+  margin-right: var(--space-4);
+  padding: 0.05rem var(--space-4);
 }
 
 .palette-footer {
@@ -179,8 +179,8 @@ kbd {
   color: var(--faint);
   display: flex;
   font-size: 0.75rem;
-  gap: 1rem;
-  padding: 0.55rem 1rem;
+  gap: var(--space-16);
+  padding: var(--space-8) var(--space-16);
 }
 
 @keyframes fade-in {

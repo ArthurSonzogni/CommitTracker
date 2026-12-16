@@ -241,7 +241,7 @@ svg {
   font-size: 0.78rem;
   line-height: 1.45;
   max-width: 300px;
-  padding: 0.45rem 0.65rem;
+  padding: var(--space-8) var(--space-12);
   pointer-events: none;
   position: absolute;
   width: max-content;

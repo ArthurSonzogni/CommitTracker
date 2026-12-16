@@ -74,8 +74,8 @@ const onSearchKeydown = (event: KeyboardEvent) => {
   border-radius: var(--radius);
   box-shadow: var(--shadow-xs);
   display: flex;
-  gap: 0.5rem;
-  padding: 0 0.85rem;
+  gap: var(--space-8);
+  padding: 0 var(--space-12);
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 

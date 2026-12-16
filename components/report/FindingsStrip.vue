@@ -53,9 +53,9 @@ const emit = defineEmits<{
   border-bottom: 1px solid var(--line);
   border-top: 1px solid var(--line);
   display: grid;
-  gap: 1rem 1.25rem;
+  gap: var(--space-16) var(--space-24);
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  padding: 1rem 0;
+  padding: var(--space-16) 0;
 }
 
 @container (min-width: 860px) {
@@ -75,7 +75,7 @@ const emit = defineEmits<{
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
-  padding: 0.25rem 0 0.5rem;
+  padding: var(--space-4) 0 var(--space-8);
 }
 
 button.kpi-card {
@@ -127,7 +127,7 @@ button.kpi-card:focus-visible {
 .kpi-extra {
   color: var(--muted);
   font-size: 0.78rem;
-  margin-top: 0.25rem;
+  margin-top: var(--space-4);
 }
 
 .kpi-extra-line {

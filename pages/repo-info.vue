@@ -116,7 +116,7 @@
 
         <div class="is-hidden-desktop">
           <div class="box mb-4 p-4" v-for="repo in sortedRepositories" :key="repo.name + '-mobile'">
-            <div class="is-flex" style="justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+            <div class="is-flex" style="justify-content: space-between; align-items: center; margin-bottom: var(--space-12);">
               <span class="tag is-medium" :style="{ backgroundColor: repo.color, color: getContrastColor(repo.color) }">
                 {{ repo.name }}
               </span>
@@ -127,28 +127,28 @@
             </div>
             
             <div class="content is-small">
-              <p style="margin-bottom: 0.5rem;">
+              <p style="margin-bottom: var(--space-8);">
                 <strong>Repo:</strong> 
                 <a :href="`https://github.com/${repo.owner}/${repo.repository}`" target="_blank" class="is-family-monospace">
                   {{ repo.owner }}/{{ repo.repository }}
                 </a>
               </p>
-              <p style="margin-bottom: 0.5rem;" v-if="repo.cone">
+              <p style="margin-bottom: var(--space-8);" v-if="repo.cone">
                 <strong>Path:</strong> 
                 <a :href="`https://github.com/${repo.owner}/${repo.repository}/tree/HEAD/${repo.cone}`" target="_blank">
                   <code>{{ repo.cone }}</code>
                 </a>
               </p>
-              <p style="margin-bottom: 0.5rem;">
+              <p style="margin-bottom: var(--space-8);">
                 <strong>Commits:</strong> {{ formatNumber(stats[repo.dirname]?.total_commits) }}
               </p>
-              <p style="margin-bottom: 0.5rem;">
+              <p style="margin-bottom: var(--space-8);">
                 <strong>Contributors:</strong> {{ formatNumber(stats[repo.dirname]?.total_contributors) }}
               </p>
-              <p style="margin-bottom: 0.5rem;">
+              <p style="margin-bottom: var(--space-8);">
                 <strong>Top organizations:</strong> {{ stats[repo.dirname]?.top_organizations?.slice(0, 3).join(' · ') || '-' }}
               </p>
-              <div class="is-flex mt-2" style="gap: 0.5rem; align-items: center;">
+              <div class="is-flex mt-2" style="gap: var(--space-8); align-items: center;">
                 <span class="has-text-grey">Features:</span>
                 <span class="tag is-light">
                   <UiIcon v-if="repo.reviewers" name="check" size="small"></UiIcon>
@@ -320,7 +320,7 @@ function formatNumber(num: number | undefined) {
   white-space: nowrap;
 }
 .last-commit .tag {
-  margin-left: 0.5rem;
+  margin-left: var(--space-8);
 }
 .has-left-border {
   border-left: 2px solid hsl(0, 0%, 86%);

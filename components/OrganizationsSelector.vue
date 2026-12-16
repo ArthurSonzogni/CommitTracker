@@ -137,8 +137,8 @@ watch(
 
 <style scoped>
 .organization-selector {
-  margin-bottom: 1.5rem;
-  padding-top: 0.5rem;
+  margin-bottom: var(--space-24);
+  padding-top: var(--space-8);
 }
 
 /* Keep the sort buttons on the same row, even on narrow screens. */

@@ -78,23 +78,23 @@ const clear = () => clearError();
   font-size: 0.9rem;
   font-weight: 600;
   letter-spacing: 0.06em;
-  margin-bottom: 0.4rem;
+  margin-bottom: var(--space-8);
 }
 
 .error-message {
   color: var(--muted);
   font-size: 1rem;
   line-height: 1.55;
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--space-24);
 }
 
 .error-search {
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--space-24);
 }
 
 .error-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: var(--space-8);
 }
 </style>

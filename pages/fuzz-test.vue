@@ -353,7 +353,7 @@ const hierarchy = computed<HierarchyNode>(() => {
 .sticky.bottom {
   bottom: 0;
   margin-bottom:0px;
-  padding-bottom:15px;
+  padding-bottom:var(--space-16);
 }
 
 .leaderboard-authors {
@@ -364,7 +364,7 @@ const hierarchy = computed<HierarchyNode>(() => {
 
 .leaderboard-author {
   margin: 2px;
-  padding: 10px;
+  padding: var(--space-12);
   flex-grow: 1;
   background-color: var(--surface-sunken);
   border: 1px solid var(--line);

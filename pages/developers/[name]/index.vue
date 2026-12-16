@@ -475,36 +475,36 @@ useSeoMeta({
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: -1.5rem 0 2rem;
+  gap: var(--space-8);
+  margin: calc(-1 * var(--space-24)) 0 var(--space-32);
 }
 
 .profile-years-label {
   color: var(--muted);
   font-size: 0.85rem;
-  margin-right: 0.4rem;
+  margin-right: var(--space-8);
 }
 
 .profile-compare {
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-32);
   max-width: 28rem;
 }
 
 .profile-loading {
   color: var(--muted);
-  padding: 4rem 0;
+  padding: var(--space-64) 0;
 }
 
 .not-found-search {
-  margin-top: 1rem;
+  margin-top: var(--space-16);
 }
 
 .profile-header {
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 1.25rem;
-  margin-bottom: 2rem;
+  gap: var(--space-24);
+  margin-bottom: var(--space-32);
 }
 
 .monogram {
@@ -532,7 +532,7 @@ useSeoMeta({
 }
 
 .profile-heading .title {
-  margin-bottom: 0.25rem;
+  margin-bottom: var(--space-4);
   overflow-wrap: anywhere;
 }
 
@@ -543,20 +543,20 @@ useSeoMeta({
 .profile-github {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 0.25rem;
+  gap: var(--space-12);
+  margin-top: var(--space-4);
 }
 
 .profile-github a {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: var(--space-4);
 }
 
 .profile-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: var(--space-8);
 }
 
 .profile-stats {
@@ -564,13 +564,13 @@ useSeoMeta({
   border-radius: var(--radius-lg);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-bottom: 3rem;
+  margin-bottom: var(--space-48);
   overflow: hidden;
 }
 
 .style-stats {
   display: grid;
-  gap: 0.75rem;
+  gap: var(--space-12);
   grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
   margin: 0 0 2.5rem;
 }
@@ -582,7 +582,7 @@ useSeoMeta({
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
-  padding: 0.85rem 1rem;
+  padding: var(--space-12) var(--space-16);
 }
 
 .style-stat dt {
@@ -618,7 +618,7 @@ useSeoMeta({
   border-bottom: 1px solid var(--line);
   border-right: 1px solid var(--line);
   margin: 0 -1px -1px 0;
-  padding: 1rem 1.25rem;
+  padding: var(--space-16) var(--space-24);
 }
 
 .profile-stat dt {
@@ -639,7 +639,7 @@ useSeoMeta({
 
 .profile-repositories {
   list-style: none;
-  margin: 0 0 0.75rem;
+  margin: 0 0 var(--space-12);
 }
 
 .profile-repository {
@@ -647,9 +647,9 @@ useSeoMeta({
   border-radius: var(--radius);
   color: var(--ink-2);
   display: grid;
-  gap: 0.25rem 1rem;
+  gap: var(--space-4) var(--space-16);
   grid-template-columns: 9rem minmax(0, 1fr) auto auto;
-  padding: 0.45rem 0.6rem;
+  padding: var(--space-8) var(--space-8);
 }
 
 .profile-repository:hover {
@@ -679,7 +679,7 @@ useSeoMeta({
 .profile-subdirectories {
   border-left: 1px solid var(--line);
   list-style: none;
-  margin: 0 0 0.35rem 1.1rem;
+  margin: 0 0 var(--space-4) var(--space-16);
 }
 
 @media (min-width: 769px) {
@@ -743,15 +743,15 @@ useSeoMeta({
   color: var(--muted);
   display: flex;
   font-size: 0.8rem;
-  gap: 0.4rem;
-  margin-bottom: 3rem;
+  gap: var(--space-8);
+  margin-bottom: var(--space-48);
 }
 
 .legend .dot {
   border-radius: 50%;
   display: inline-block;
   height: 0.55rem;
-  margin-left: 0.6rem;
+  margin-left: var(--space-8);
   width: 0.55rem;
 }
 
@@ -761,14 +761,14 @@ useSeoMeta({
 
 .profile-chart {
   height: 22rem;
-  margin-bottom: 3rem;
+  margin-bottom: var(--space-48);
 }
 
 .profile-badges {
   display: grid;
-  gap: 1rem;
+  gap: var(--space-16);
   grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-16);
 }
 
 .profile-badge {
@@ -777,7 +777,7 @@ useSeoMeta({
   display: flex;
   flex-direction: column;
   font-size: 0.8rem;
-  gap: 0.4rem;
+  gap: var(--space-8);
   text-align: center;
 }
 

@@ -153,8 +153,8 @@ text.year.active {
   flex-wrap: wrap;
   font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
-  gap: 0.3rem 1rem;
-  margin-top: 0.3rem;
+  gap: var(--space-4) var(--space-16);
+  margin-top: var(--space-4);
 }
 
 .legend-year {
@@ -163,14 +163,14 @@ text.year.active {
 
 .legend-value {
   color: var(--ink);
-  margin-left: 0.3rem;
+  margin-left: var(--space-4);
 }
 
 .swatch {
   border-radius: 2px;
   display: inline-block;
   height: 0.7rem;
-  margin-right: 0.3rem;
+  margin-right: var(--space-4);
   vertical-align: -1px;
   width: 0.7rem;
 }

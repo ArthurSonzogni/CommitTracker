@@ -37,10 +37,10 @@ const open = ref(false);
   font: inherit;
   font-size: 0.875rem;
   font-weight: 540;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
+  gap: var(--space-8);
+  margin-bottom: var(--space-16);
   min-height: 2.5rem;
-  padding: 0 0.75rem;
+  padding: 0 var(--space-12);
   text-align: left;
   width: 100%;
 }

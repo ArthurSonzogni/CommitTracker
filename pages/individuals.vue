@@ -285,19 +285,19 @@ onBeforeUnmount(() => {
 .suggestions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 1.25rem;
+  gap: var(--space-8);
+  margin-top: var(--space-24);
 }
 
 .suggestions .button {
   border-radius: 999px;
-  gap: 0.25rem;
+  gap: var(--space-4);
 }
 
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: var(--space-8);
 }
 
 .sticky {
@@ -333,7 +333,7 @@ onBeforeUnmount(() => {
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1rem;
+  gap: var(--space-8) var(--space-16);
 }
 
 /* Elevated when the content scrolls under them. */
@@ -350,7 +350,7 @@ html[data-scrollbottom= "1"] .sticky.bottom {
   margin-top: 0;
   padding-top: var(--page-top-gap);
   margin-bottom: 0;
-  padding-bottom: 15px;
+  padding-bottom: var(--space-16);
 }
 
 /* On phones, the filters take too much of the screen to stay visible. */
@@ -364,7 +364,7 @@ html[data-scrollbottom= "1"] .sticky.bottom {
   border-top: 1px solid var(--line);
   bottom: 0;
   margin-bottom:0px;
-  padding-bottom: 0.5rem;
-  padding-top: 0.6rem;
+  padding-bottom: var(--space-8);
+  padding-top: var(--space-8);
 }
 </style>

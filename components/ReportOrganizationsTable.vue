@@ -130,10 +130,10 @@ const emit = defineEmits<{
   align-content: start;
   border-radius: var(--radius-lg);
   display: grid;
-  gap: 0.8rem;
+  gap: var(--space-12);
   grid-template-columns: minmax(0, 1fr);
   min-width: 0;
-  padding: 1.1rem 1.2rem;
+  padding: var(--space-16) var(--space-16);
 }
 
 .panel-title {
@@ -147,7 +147,7 @@ const emit = defineEmits<{
 .org-cell {
   align-items: center;
   display: inline-flex;
-  gap: 0.35rem;
+  gap: var(--space-4);
 }
 
 .org-commits-link {
@@ -186,7 +186,7 @@ tr:hover .org-commits-link,
 .organizations th,
 .organizations td {
   border-bottom: 1px solid var(--line);
-  padding: 0.4rem 0.6rem;
+  padding: var(--space-8) var(--space-8);
   text-align: right;
   white-space: nowrap;
 }

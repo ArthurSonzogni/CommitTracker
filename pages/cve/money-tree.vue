@@ -568,28 +568,28 @@ onMounted(loadData);
   max-height: 800px;
   overflow-y: auto;
   border: 1px solid var(--line);
-  padding: 10px;
+  padding: var(--space-12);
   border-radius: 4px;
 }
 
 .tree-header {
   display: flex;
   font-weight: bold;
-  padding: 8px;
+  padding: var(--space-8);
   background-color: var(--surface-sunken);
   border-radius: 4px;
   font-family: monospace;
   font-size: 14px;
-  margin-bottom: 8px;
+  margin-bottom: var(--space-8);
 }
 .header-name {
   flex-grow: 1;
-  margin-left: 20px;
+  margin-left: var(--space-24);
 }
 .header-reward {
   width: 100px;
   text-align: right;
-  margin-left: 10px;
+  margin-left: var(--space-12);
 }
 .header-count {
   width: 40px;
@@ -605,8 +605,8 @@ onMounted(loadData);
   background-color: color-mix(in srgb, var(--surface) 95%, transparent);
   backdrop-filter: blur(5px);
   width: 100%;
-  padding-top: 0.75rem;
-  padding-bottom: 0.25rem;
+  padding-top: var(--space-12);
+  padding-bottom: var(--space-4);
   border-top: 1px solid var(--line);
   position: fixed;
   left: 0;

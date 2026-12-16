@@ -447,8 +447,8 @@ const traitRows = computed(() => {
   background-color: color-mix(in srgb, var(--surface) 88%, transparent);
   border-top: 1px solid var(--line);
   bottom: 0;
-  margin-top: 1rem;
-  padding: 1.75rem 0 0.5rem;
+  margin-top: var(--space-16);
+  padding: var(--space-32) 0 var(--space-8);
   position: sticky;
   z-index: 2;
 }
@@ -458,14 +458,14 @@ const traitRows = computed(() => {
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   display: grid;
-  gap: 0.9rem;
-  padding: 1.1rem 1.2rem;
+  gap: var(--space-16);
+  padding: var(--space-16) var(--space-16);
 }
 
 .culture-head {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem 1rem;
+  gap: var(--space-8) var(--space-16);
   justify-content: space-between;
   align-items: flex-start;
 }
@@ -487,7 +487,7 @@ const traitRows = computed(() => {
 
 .culture-presets {
   display: flex;
-  gap: 0.4rem;
+  gap: var(--space-8);
   flex-wrap: wrap;
 }
 
@@ -496,14 +496,14 @@ const traitRows = computed(() => {
   display: flex;
   flex-wrap: wrap;
   font-size: 0.8rem;
-  gap: 0.35rem 1rem;
+  gap: var(--space-4) var(--space-16);
 }
 
 .culture-swatch {
   border-radius: 2px;
   display: inline-block;
   height: 3px;
-  margin-right: 0.35rem;
+  margin-right: var(--space-4);
   vertical-align: middle;
   width: 14px;
 }
@@ -521,7 +521,7 @@ const traitRows = computed(() => {
 .culture-table th,
 .culture-table td {
   border-bottom: 1px solid var(--line);
-  padding: 0.4rem 0.6rem;
+  padding: var(--space-8) var(--space-8);
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
@@ -540,7 +540,7 @@ const traitRows = computed(() => {
   border-radius: 50%;
   display: inline-block;
   height: 8px;
-  margin-right: 0.45rem;
+  margin-right: var(--space-8);
   width: 8px;
 }
 </style>

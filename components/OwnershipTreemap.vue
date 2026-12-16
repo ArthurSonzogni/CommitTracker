@@ -137,9 +137,9 @@ text.is-light {
   flex-wrap: wrap;
   font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
-  gap: 0.3rem 1rem;
+  gap: var(--space-4) var(--space-16);
   justify-content: space-between;
-  margin-top: 0.35rem;
+  margin-top: var(--space-4);
   min-height: 1.35rem;
 }
 
@@ -152,7 +152,7 @@ text.is-light {
   color: var(--muted);
   display: inline-flex;
   font-size: 0.75rem;
-  gap: 0.35rem;
+  gap: var(--space-4);
 }
 
 .legend-bar {

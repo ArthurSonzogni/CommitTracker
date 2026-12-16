@@ -271,7 +271,7 @@ watch([() => props.rows, () => props.metric, () => props.granularity], () => {
   color: var(--tooltip-ink);
   font-size: 0.76rem;
   min-width: 225px;
-  padding: 0.55rem 0.7rem;
+  padding: var(--space-8) var(--space-12);
   pointer-events: none;
   position: absolute;
   z-index: 20;
@@ -280,12 +280,12 @@ watch([() => props.rows, () => props.metric, () => props.granularity], () => {
 .roi-tt-head {
   font-family: var(--font-mono);
   font-weight: 700;
-  margin-bottom: 0.25rem;
+  margin-bottom: var(--space-4);
 }
 
 .roi-tt-row {
   display: flex;
-  gap: 0.65rem;
+  gap: var(--space-12);
   justify-content: space-between;
   line-height: 1.45;
 }
@@ -294,6 +294,6 @@ watch([() => props.rows, () => props.metric, () => props.granularity], () => {
   background: rgba(255, 255, 255, 0.16);
   border: 0;
   height: 1px;
-  margin: 0.3rem 0;
+  margin: var(--space-4) 0;
 }
 </style>

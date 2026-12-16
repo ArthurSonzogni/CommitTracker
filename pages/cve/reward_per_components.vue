@@ -525,13 +525,13 @@ onBeforeUnmount(() => {
 }
 
 .ranking li {
-  margin-bottom: 0.6rem;
+  margin-bottom: var(--space-8);
 }
 
 .ranking-row {
   display: flex;
   font-size: 0.875rem;
-  gap: 0.5rem;
+  gap: var(--space-8);
   justify-content: space-between;
 }
 
@@ -549,7 +549,7 @@ onBeforeUnmount(() => {
   background: var(--accent);
   border-radius: 2px;
   height: 4px;
-  margin-top: 0.2rem;
+  margin-top: var(--space-4);
   opacity: 0.6;
 }
 

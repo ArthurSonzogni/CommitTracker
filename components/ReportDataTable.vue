@@ -37,7 +37,7 @@ defineProps<{
   cursor: pointer;
   display: inline-flex;
   font-size: 0.8rem;
-  gap: 0.3rem;
+  gap: var(--space-4);
 }
 
 .report-data summary:hover {
@@ -45,7 +45,7 @@ defineProps<{
 }
 
 .table-wrap {
-  margin-top: 0.5rem;
+  margin-top: var(--space-8);
   max-height: 320px;
   overflow: auto;
 }
@@ -59,7 +59,7 @@ table {
 th,
 td {
   border-bottom: 1px solid var(--line);
-  padding: 0.3rem 0.6rem;
+  padding: var(--space-4) var(--space-8);
   text-align: right;
   white-space: nowrap;
 }

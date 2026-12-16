@@ -108,9 +108,9 @@ onMounted(() => {
 .mobile-filter-bar {
   align-items: center;
   display: flex;
-  gap: 0.5rem;
+  gap: var(--space-8);
   justify-content: space-between;
-  margin-bottom: 0.75rem;
+  margin-bottom: var(--space-12);
 }
 
 .mobile-filter-toggle {
@@ -123,8 +123,8 @@ onMounted(() => {
   display: inline-flex;
   font-size: 0.85rem;
   font-weight: 560;
-  gap: 0.45rem;
-  padding: 0.4rem 0.75rem;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-12);
   transition: border-color 0.15s, color 0.15s;
 }
 
@@ -141,7 +141,7 @@ onMounted(() => {
   font-size: 0.7rem;
   font-weight: 600;
   line-height: 1;
-  padding: 0.18rem 0.45rem;
+  padding: 0.18rem var(--space-8);
 }
 
 .toggle-chevron {
@@ -162,8 +162,8 @@ onMounted(() => {
   display: inline-flex;
   font-size: 0.78rem;
   font-weight: 550;
-  gap: 0.3rem;
-  padding: 0.25rem 0.55rem;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-8);
   transition: border-color 0.15s, color 0.15s, background 0.15s;
 }
 
@@ -184,7 +184,7 @@ onMounted(() => {
 .split-main :deep(.settings-row .ui-field) {
   align-items: center;
   flex-direction: row;
-  gap: 0.5rem;
+  gap: var(--space-8);
 }
 
 @media (min-width: 1280px) {
@@ -197,8 +197,8 @@ onMounted(() => {
     border-bottom: 1px solid var(--line);
     display: flex;
     justify-content: space-between;
-    margin-bottom: 0.9rem;
-    padding-bottom: 0.6rem;
+    margin-bottom: var(--space-16);
+    padding-bottom: var(--space-8);
   }
 
   .aside-active-label {
@@ -245,7 +245,7 @@ onMounted(() => {
   }
 
   .split-aside :deep(.ui-field) {
-    margin-bottom: 1.1rem;
+    margin-bottom: var(--space-16);
   }
 
   /* Long lists (repositories, organizations): they wrap, and scroll on
@@ -285,7 +285,7 @@ onMounted(() => {
   /* Tighter spacing above the settings row, now that the selection is on
    * the side. */
   .split-main :deep(.settings-row) {
-    margin-bottom: 0.75rem;
+    margin-bottom: var(--space-12);
   }
 
   .split-main :deep(.settings-row .ui-field) {

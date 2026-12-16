@@ -117,7 +117,7 @@ const updateInput = (name: unknown) => {
 
 <style scoped>
 .option-tag {
-  margin-right: 0.25rem;
+  margin-right: var(--space-4);
 }
 
 .option-description {

@@ -1080,7 +1080,7 @@ onBeforeUnmount(() => {
 .history-pane {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--space-8);
   min-width: 0;
 }
 
@@ -1088,18 +1088,18 @@ onBeforeUnmount(() => {
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem 0.75rem;
+  gap: var(--space-8) var(--space-12);
 }
 
 .history-chips {
   display: inline-flex;
-  gap: 0.35rem;
+  gap: var(--space-4);
 }
 
 .history-empty {
   color: var(--muted);
   font-size: 0.85rem;
-  padding: 2rem 0;
+  padding: var(--space-32) 0;
   text-align: center;
 }
 
@@ -1107,7 +1107,7 @@ onBeforeUnmount(() => {
   color: var(--muted);
   font-size: 0.75rem;
   font-style: italic;
-  margin-top: 0.25rem;
+  margin-top: var(--space-4);
   text-align: right;
 }
 
@@ -1185,7 +1185,7 @@ onBeforeUnmount(() => {
 
 .treemap-tooltip :deep(td) {
   border: 1px solid var(--line-strong);
-  padding: 5px;
+  padding: var(--space-4);
   text-align: left;
 }
 
@@ -1209,7 +1209,7 @@ onBeforeUnmount(() => {
 .split-view > div {
   flex: 1;
   min-width: 0;
-  padding: 10px;
+  padding: var(--space-12);
 }
 
 @media (max-width: 800px) {

@@ -123,12 +123,12 @@ main().catch(() => {})
 
 <style scoped>
 .home-hero {
-  padding: 2.75rem var(--gutter) 2rem;
+  padding: var(--space-48) var(--gutter) var(--space-32);
 }
 
 @media (min-width: 769px) {
   .home-hero {
-    padding: 4rem var(--gutter) 2.5rem;
+    padding: var(--space-64) var(--gutter) var(--space-48);
   }
 }
 
@@ -138,7 +138,7 @@ main().catch(() => {})
   font-weight: 660;
   letter-spacing: -0.04em;
   line-height: 1.05;
-  margin: 0 0 0.85rem;
+  margin: 0 0 var(--space-12);
 }
 
 .display-repo {
@@ -170,7 +170,7 @@ main().catch(() => {})
 }
 
 .hero-search {
-  margin-top: 1.5rem;
+  margin-top: var(--space-24);
 }
 
 .hero-meta {
@@ -180,8 +180,8 @@ main().catch(() => {})
   flex-wrap: wrap;
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  gap: 0.45rem;
-  margin-top: 0.75rem;
+  gap: var(--space-8);
+  margin-top: var(--space-12);
 }
 
 .hero-meta a {

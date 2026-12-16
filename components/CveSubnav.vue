@@ -38,8 +38,8 @@ const TABS = [
 .cve-subnav-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem;
-  padding: 0.45rem 0;
+  gap: var(--space-4);
+  padding: var(--space-8) 0;
 }
 
 .cve-tab {
@@ -49,8 +49,8 @@ const TABS = [
   display: inline-flex;
   font-size: 0.85rem;
   font-weight: 520;
-  gap: 0.35rem;
-  padding: 0.35rem 0.7rem;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-12);
   position: relative;
   text-decoration: none;
   transition: background 0.14s, color 0.14s;

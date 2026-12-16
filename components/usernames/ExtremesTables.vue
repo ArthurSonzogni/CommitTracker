@@ -66,7 +66,7 @@ defineProps<{
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-xs);
-  padding: 1.25rem 1.35rem;
+  padding: var(--space-24) var(--space-24);
 }
 
 .section-title {
@@ -85,7 +85,7 @@ defineProps<{
 .extremes-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  gap: var(--space-16);
 }
 
 @media (max-width: 760px) {
@@ -97,15 +97,15 @@ defineProps<{
 .extremes-list {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: var(--space-4);
 }
 
 .extreme-item {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.4rem 0.6rem;
+  gap: var(--space-12);
+  padding: var(--space-8) var(--space-8);
   border-radius: var(--radius-sm);
   background: var(--surface-sunken);
   text-decoration: none;

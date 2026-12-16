@@ -9,10 +9,10 @@
           history of the contributors.
         </p>
         <DevelopersInput v-model="developers"/>
-        <p v-if="!developer" style="margin-top: 1rem;">
+        <p v-if="!developer" style="margin-top: var(--space-16);">
           Pick a developer to see which of them they earned.
         </p>
-        <p v-else-if="data.length" style="margin-top: 1rem;">
+        <p v-else-if="data.length" style="margin-top: var(--space-16);">
           <strong>Badges:</strong>
           {{
             data.filter(badge => badge.enabled).length
@@ -166,7 +166,7 @@ watch(developers, refresh, { immediate: true });
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  margin: 1rem;
+  margin: var(--space-16);
 }
 
 h3 {

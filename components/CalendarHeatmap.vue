@@ -339,14 +339,14 @@ onBeforeUnmount(() => {
 .calendar-heatmap {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--space-8);
 }
 
 .heatmap-legend {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 0.3rem;
+  gap: var(--space-4);
   font-size: 0.76rem;
   color: var(--muted);
 }

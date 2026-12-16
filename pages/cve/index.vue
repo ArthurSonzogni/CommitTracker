@@ -324,7 +324,7 @@ useSeoMeta({
     width: 200px;
     transform: translate(-200px, -5px);
     text-align: right;
-    padding-right: 30px;
+    padding-right: var(--space-32);
   }
 
   /*Display a bullet after the date*/

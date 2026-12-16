@@ -49,7 +49,7 @@ const dialog = ref(false);
 .about-data {
   background: var(--surface-sunken);
   border-radius: calc(var(--radius) + 3px);
-  margin: 0 0 1rem;
+  margin: 0 0 var(--space-16);
 }
 
 .about-data summary {
@@ -59,9 +59,9 @@ const dialog = ref(false);
   display: flex;
   font-size: 0.875rem;
   font-weight: 560;
-  gap: 0.4rem;
+  gap: var(--space-8);
   list-style: none;
-  padding: 0.6rem 0.9rem;
+  padding: var(--space-8) var(--space-16);
   user-select: none;
 }
 
@@ -90,6 +90,6 @@ const dialog = ref(false);
 
 .about-data-body {
   font-size: 0.9rem;
-  padding: 0 1rem 1rem;
+  padding: 0 var(--space-16) var(--space-16);
 }
 </style>

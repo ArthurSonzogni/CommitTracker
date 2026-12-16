@@ -559,7 +559,7 @@ section {
 }
 
 .treemap-top {
-  margin: var(--page-top-gap) var(--gutter) 1.5rem;
+  margin: var(--page-top-gap) var(--gutter) var(--space-24);
 }
 
 .treemap-frame {
@@ -577,8 +577,8 @@ section {
 .fullscreen-toolbar {
   align-items: center;
   display: flex;
-  gap: 0.75rem;
-  padding: 0.5rem 0.75rem 0;
+  gap: var(--space-12);
+  padding: var(--space-8) var(--space-12) 0;
 }
 
 .fullscreen-path {
@@ -618,7 +618,7 @@ section {
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
+  gap: var(--space-8) var(--space-24);
   min-height: 2.25rem;
 }
 
@@ -626,7 +626,7 @@ section {
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
+  gap: var(--space-8) var(--space-24);
   justify-content: space-between;
 }
 
@@ -640,7 +640,7 @@ section {
   display: flex;
   font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
-  gap: 0.5rem;
+  gap: var(--space-8);
 }
 
 .legend-gradient {
@@ -667,7 +667,7 @@ section {
 }
 
 .download-list .button {
-  margin-left: 0.35rem;
+  margin-left: var(--space-4);
 }
 
 </style>

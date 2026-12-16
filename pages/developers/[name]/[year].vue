@@ -517,29 +517,29 @@ useSeoMeta({
 <style scoped>
 .review-loading {
   color: var(--muted);
-  padding: 4rem 0;
+  padding: var(--space-64) 0;
 }
 
 .review-years {
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: var(--space-16);
   justify-content: space-between;
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-32);
 }
 
 .review-back {
   align-items: center;
   color: var(--muted);
   display: inline-flex;
-  gap: 0.25rem;
+  gap: var(--space-4);
 }
 
 .review-year-links {
   display: flex;
   font-family: var(--font-mono);
-  gap: 1rem;
+  gap: var(--space-16);
 }
 
 .review-year-links [aria-current] {
@@ -548,7 +548,7 @@ useSeoMeta({
 }
 
 .review-header {
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-32);
 }
 
 .review-eyebrow {
@@ -565,7 +565,7 @@ useSeoMeta({
   font-weight: 680;
   letter-spacing: -0.04em;
   line-height: 1.05;
-  margin: 0.4rem 0 1rem;
+  margin: var(--space-8) 0 var(--space-16);
   overflow-wrap: anywhere;
 }
 
@@ -580,7 +580,7 @@ useSeoMeta({
   border-radius: var(--radius-lg);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-bottom: 3rem;
+  margin-bottom: var(--space-48);
   overflow: hidden;
 }
 
@@ -594,7 +594,7 @@ useSeoMeta({
   border-bottom: 1px solid var(--line);
   border-right: 1px solid var(--line);
   margin: 0 -1px -1px 0;
-  padding: 1rem 1.25rem;
+  padding: var(--space-16) var(--space-24);
 }
 
 .review-stat dt {
@@ -629,17 +629,17 @@ useSeoMeta({
 .review-months {
   align-items: end;
   display: grid;
-  gap: 0.4rem;
+  gap: var(--space-8);
   grid-template-columns: repeat(12, minmax(0, 1fr));
   height: 12rem;
-  margin-bottom: 0.75rem;
+  margin-bottom: var(--space-12);
 }
 
 .review-month {
   align-items: center;
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: var(--space-4);
   height: 100%;
 }
 
@@ -689,15 +689,15 @@ useSeoMeta({
   color: var(--muted);
   display: flex;
   font-size: 0.8rem;
-  gap: 0.4rem;
-  margin-bottom: 3rem;
+  gap: var(--space-8);
+  margin-bottom: var(--space-48);
 }
 
 .legend .dot {
   border-radius: 50%;
   display: inline-block;
   height: 0.55rem;
-  margin-left: 0.6rem;
+  margin-left: var(--space-8);
   width: 0.55rem;
 }
 
@@ -708,19 +708,19 @@ useSeoMeta({
 .review-facts {
   color: var(--ink-2);
   display: grid;
-  gap: 0.5rem;
-  margin-bottom: 3rem;
+  gap: var(--space-8);
+  margin-bottom: var(--space-48);
 }
 
 .review-people {
   display: grid;
-  gap: 0 2rem;
+  gap: 0 var(--space-32);
   grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
 }
 
 .review-peers,
 .review-repositories {
-  margin-bottom: 3rem;
+  margin-bottom: var(--space-48);
   padding: 0;
 }
 
@@ -728,9 +728,9 @@ useSeoMeta({
 .review-repositories li {
   border-bottom: 1px solid var(--line);
   display: flex;
-  gap: 1rem;
+  gap: var(--space-16);
   justify-content: space-between;
-  padding: 0.5rem 0;
+  padding: var(--space-8) 0;
 }
 
 .review-peers span,

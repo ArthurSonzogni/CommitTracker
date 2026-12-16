@@ -288,10 +288,10 @@ const traitTable = computed(() => {
   align-content: start;
   border-radius: var(--radius-lg);
   display: grid;
-  gap: 0.8rem;
+  gap: var(--space-12);
   grid-template-columns: minmax(0, 1fr);
   min-width: 0;
-  padding: 1.1rem 1.2rem;
+  padding: var(--space-16) var(--space-16);
 }
 
 .panel-title {
@@ -310,7 +310,7 @@ const traitTable = computed(() => {
 
 .trait-facts {
   display: grid;
-  gap: 0.75rem 1.25rem;
+  gap: var(--space-12) var(--space-24);
   grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
   margin: 0;
 }
@@ -343,7 +343,7 @@ const traitTable = computed(() => {
 .switches {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1rem;
+  gap: var(--space-8) var(--space-16);
 }
 
 .switches > * {
@@ -357,14 +357,14 @@ const traitTable = computed(() => {
   display: flex;
   flex-wrap: wrap;
   font-size: 0.8rem;
-  gap: 0.35rem 1.1rem;
+  gap: var(--space-4) var(--space-16);
 }
 
 .legend-line {
   border-radius: 2px;
   display: inline-block;
   height: 3px;
-  margin-right: 0.4rem;
+  margin-right: var(--space-8);
   vertical-align: middle;
   width: 16px;
 }

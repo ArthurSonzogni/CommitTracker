@@ -130,7 +130,7 @@ const handleMouseMove = (event: MouseEvent) => {
 
 .card_wrapper {
   width: 140px;
-  margin: 6px;
+  margin: var(--space-8);
   z-index: 0;
   perspective: 2100px;
   transition: filter 0.1s;
@@ -196,7 +196,7 @@ const handleMouseMove = (event: MouseEvent) => {
   font-size: 0.8em;
   line-height: 1.2;
   text-align: center;
-  padding-top: 6px;
+  padding-top: var(--space-8);
 }
 
 </style>

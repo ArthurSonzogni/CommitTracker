@@ -729,8 +729,8 @@ const projection = computed(() => {
   backdrop-filter: blur(10px);
   margin-bottom: 0;
   margin-top: 0;
-  padding-top: 10px;
-  padding-bottom: 10px;
+  padding-top: var(--space-12);
+  padding-bottom: var(--space-12);
   background-color: color-mix(in srgb, var(--surface) 82%, transparent);
   border-bottom: 1px solid var(--line);
 }
@@ -739,22 +739,22 @@ const projection = computed(() => {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: 1rem 1.75rem;
+  gap: var(--space-16) var(--space-32);
 }
 
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: var(--space-8);
 }
 
 .severity-legend {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
+  gap: var(--space-12);
   margin-left: auto;
-  padding-bottom: 0.35rem;
+  padding-bottom: var(--space-4);
   font-size: 0.875rem;
   color: var(--ink-2);
 }
@@ -762,14 +762,14 @@ const projection = computed(() => {
 .legend-item {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: var(--space-4);
 }
 
 .year-summary {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  margin-top: 0.75rem;
+  gap: var(--space-16);
+  margin-top: var(--space-12);
 }
 
 .grid {
@@ -790,7 +790,7 @@ const projection = computed(() => {
 .category-breakdown {
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: var(--space-8);
 }
 
 .breakdown-bar {
@@ -818,14 +818,14 @@ const projection = computed(() => {
 .breakdown-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem 0.65rem;
+  gap: var(--space-8) var(--space-12);
 }
 
 .breakdown-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.2rem 0.55rem;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-8);
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--surface);
@@ -875,7 +875,7 @@ const projection = computed(() => {
   letter-spacing: 0.03em;
   color: var(--muted);
   white-space: nowrap;
-  padding: 0.35rem 0.45rem;
+  padding: var(--space-4) var(--space-8);
 }
 
 .col-class {
@@ -891,8 +891,8 @@ const projection = computed(() => {
 }
 
 .col-project {
-  padding-left: 0.4rem;
-  padding-right: 0.4rem;
+  padding-left: var(--space-8);
+  padding-right: var(--space-8);
 }
 
 .category-row {
@@ -906,13 +906,13 @@ const projection = computed(() => {
 
 .category-cell {
   border-left: 4px solid var(--cat-color) !important;
-  padding: 0.3rem 0.45rem;
+  padding: var(--space-4) var(--space-8);
 }
 
 .category-toggle {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: var(--space-4);
   width: 100%;
   border: 0;
   background: transparent;
@@ -948,7 +948,7 @@ const projection = computed(() => {
   font-weight: 500;
   color: var(--faint);
   margin-left: auto;
-  padding-left: 0.4rem;
+  padding-left: var(--space-8);
   white-space: nowrap;
 }
 
@@ -972,7 +972,7 @@ const projection = computed(() => {
 
 .subgroup-cell {
   border-left: 4px solid color-mix(in srgb, var(--cat-color) 32%, transparent) !important;
-  padding: 0.25rem 0.45rem 0.25rem 1.45rem !important;
+  padding: var(--space-4) var(--space-8) var(--space-4) var(--space-24) !important;
   font-size: 0.84rem;
   font-weight: 450;
   color: var(--ink-2);
@@ -985,7 +985,7 @@ const projection = computed(() => {
 
 .project-cell {
   vertical-align: middle;
-  padding: 0.25rem 0.4rem !important;
+  padding: var(--space-4) var(--space-8) !important;
 }
 
 /* Left-aligned like the dots and the header of the project column. */
@@ -997,7 +997,7 @@ const projection = computed(() => {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 3px;
+  gap: var(--space-4);
   line-height: 0;
   contain: layout style;
 }
@@ -1025,7 +1025,7 @@ a.cve-dot:focus-visible {
   font-size: 0.85rem;
   background-color: var(--surface-sunken);
   border-top: 2px solid var(--line-strong);
-  padding: 0.3rem 0.45rem;
+  padding: var(--space-4) var(--space-8);
 }
 
 /* Single shared floating tooltip */
@@ -1038,12 +1038,12 @@ a.cve-dot:focus-visible {
   color: var(--tooltip-ink);
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-lg);
-  padding: 0.5rem 0.7rem;
+  padding: var(--space-8) var(--space-12);
   font-size: 0.78rem;
   line-height: 1.4;
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: var(--space-4);
 }
 
 .floating-cve-tip.is-above {

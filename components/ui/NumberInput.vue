@@ -62,13 +62,13 @@ const update = (newValue: number) => {
   box-shadow: inset 0 0 0 1px rgba(18, 18, 22, 0.04);
   display: inline-flex;
   gap: 2px;
-  padding: 3px;
+  padding: var(--space-4);
 }
 
 .ui-number-input button {
   background: none;
   border: none;
-  padding: 0 0.6rem;
+  padding: 0 var(--space-8);
 }
 
 .ui-number-input button:disabled {

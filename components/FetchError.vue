@@ -44,8 +44,8 @@ defineEmits<{
   color: var(--tag-danger-ink);
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem 1rem;
-  padding: 0.9rem 1.1rem;
+  gap: var(--space-12) var(--space-16);
+  padding: var(--space-16) var(--space-16);
 }
 
 .fetch-error-icon {
@@ -65,7 +65,7 @@ defineEmits<{
 
 .fetch-error-message {
   font-size: 0.85rem;
-  margin: 0.2rem 0 0;
+  margin: var(--space-4) 0 0;
   opacity: 0.9;
 }
 

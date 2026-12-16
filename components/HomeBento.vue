@@ -306,12 +306,12 @@ onMounted(async () => {
 
 <style scoped>
 .bento-section {
-  padding: 0.5rem var(--gutter) 3rem;
+  padding: var(--space-8) var(--gutter) var(--space-48);
 }
 
 @media (min-width: 769px) {
   .bento-section {
-    padding: 0.5rem var(--gutter) 3.5rem;
+    padding: var(--space-8) var(--gutter) var(--space-64);
   }
 }
 
@@ -352,10 +352,10 @@ onMounted(async () => {
   color: var(--ink-2);
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: var(--space-16);
   margin: 0 -1px -1px 0;
   overflow: hidden;
-  padding: 1.35rem 1.5rem;
+  padding: var(--space-24) var(--space-24);
   transition: background 0.15s;
 }
 
@@ -367,9 +367,9 @@ onMounted(async () => {
 .bento-head {
   align-items: center;
   display: flex;
-  gap: 0.5rem;
+  gap: var(--space-8);
   justify-content: space-between;
-  margin-bottom: 0.25rem;
+  margin-bottom: var(--space-4);
 }
 
 .bento-text h2 {
@@ -448,7 +448,7 @@ onMounted(async () => {
   font-weight: 550;
   line-height: 1.15;
   overflow: hidden;
-  padding: 0.25rem 0.35rem;
+  padding: var(--space-4) var(--space-4);
   pointer-events: none;
   position: absolute;
   text-overflow: ellipsis;
@@ -464,9 +464,9 @@ onMounted(async () => {
 .bento-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 0.9rem;
+  gap: var(--space-4) var(--space-16);
   list-style: none;
-  margin: 0.75rem 0 0;
+  margin: var(--space-12) 0 0;
 }
 
 .bento-legend li {
@@ -475,7 +475,7 @@ onMounted(async () => {
   display: flex;
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  gap: 0.35rem;
+  gap: var(--space-4);
 }
 
 .dot {
@@ -488,7 +488,7 @@ onMounted(async () => {
   color: var(--faint);
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  margin-top: 0.5rem;
+  margin-top: var(--space-8);
 }
 
 .bento-more {
@@ -496,7 +496,7 @@ onMounted(async () => {
   border-radius: var(--radius-lg);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  margin-top: 0.75rem;
+  margin-top: var(--space-12);
   overflow: hidden;
 }
 
@@ -519,9 +519,9 @@ onMounted(async () => {
   border-right: 1px solid var(--line);
   color: var(--ink-2);
   display: flex;
-  gap: 0.8rem;
+  gap: var(--space-12);
   margin: 0 -1px -1px 0;
-  padding: 1rem 1.25rem;
+  padding: var(--space-16) var(--space-24);
   transition: background 0.15s;
 }
 
@@ -547,7 +547,7 @@ onMounted(async () => {
   display: flex;
   font-size: 0.95rem;
   font-weight: 620;
-  gap: 0.4rem;
+  gap: var(--space-8);
   justify-content: space-between;
   letter-spacing: -0.015em;
   margin-bottom: 0.15rem;

@@ -294,8 +294,8 @@ onMounted(() => {
 .bar-skeleton {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  padding: 0.5rem 0;
+  gap: var(--space-8);
+  padding: var(--space-8) 0;
 }
 
 .bar-skeleton .skeleton {
@@ -307,7 +307,7 @@ onMounted(() => {
   display: flex;
   justify-content: flex-start;
   align-items: stretch;
-  gap: 5px;
+  gap: var(--space-4);
   padding: 1px;
   overflow: hidden;
 }
@@ -347,7 +347,7 @@ onMounted(() => {
 
 .tooltip-inner {
   margin: 0;
-  padding: 10px;
+  padding: var(--space-12);
   font-size: 1rem;
   background-color: var(--tooltip-bg, #333);
   color: var(--tooltip-ink, #fff);
@@ -370,7 +370,7 @@ onMounted(() => {
 }
 
 .histogram {
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-16);
 }
 </style>
 

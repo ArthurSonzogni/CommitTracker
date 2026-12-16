@@ -63,7 +63,7 @@ watch(hovered, (value) => {
   /* Not inherited from an uppercase label or header. */
   letter-spacing: normal;
   line-height: 1.4;
-  padding: 0.3rem 0.55rem;
+  padding: var(--space-4) var(--space-8);
   pointer-events: none;
   position: absolute;
   text-align: center;
@@ -93,7 +93,7 @@ watch(hovered, (value) => {
 .is-top .tooltip-content::before {
   border-top-color: var(--tooltip-bg);
   left: 50%;
-  margin-left: -5px;
+  margin-left: calc(-1 * var(--space-4));
   top: 100%;
 }
 
@@ -107,7 +107,7 @@ watch(hovered, (value) => {
   border-bottom-color: var(--tooltip-bg);
   bottom: 100%;
   left: 50%;
-  margin-left: -5px;
+  margin-left: calc(-1 * var(--space-4));
 }
 
 .is-left .tooltip-content {
@@ -119,7 +119,7 @@ watch(hovered, (value) => {
 .is-left .tooltip-content::before {
   border-left-color: var(--tooltip-bg);
   left: 100%;
-  margin-top: -5px;
+  margin-top: calc(-1 * var(--space-4));
   top: 50%;
 }
 
@@ -131,7 +131,7 @@ watch(hovered, (value) => {
 
 .is-right .tooltip-content::before {
   border-right-color: var(--tooltip-bg);
-  margin-top: -5px;
+  margin-top: calc(-1 * var(--space-4));
   right: 100%;
   top: 50%;
 }
@@ -147,22 +147,22 @@ watch(hovered, (value) => {
 }
 
 .ui-tooltip.is-top .tooltip-content:popover-open {
-  margin-bottom: 8px;
+  margin-bottom: var(--space-8);
   position-area: top;
 }
 
 .ui-tooltip.is-bottom .tooltip-content:popover-open {
-  margin-top: 8px;
+  margin-top: var(--space-8);
   position-area: bottom;
 }
 
 .ui-tooltip.is-left .tooltip-content:popover-open {
-  margin-right: 8px;
+  margin-right: var(--space-8);
   position-area: left;
 }
 
 .ui-tooltip.is-right .tooltip-content:popover-open {
-  margin-left: 8px;
+  margin-left: var(--space-8);
   position-area: right;
 }
 

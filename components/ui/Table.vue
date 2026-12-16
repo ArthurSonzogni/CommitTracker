@@ -239,9 +239,9 @@ export default defineComponent({
 .ui-table-pagination {
   align-items: center;
   display: flex;
-  gap: 0.5rem;
+  gap: var(--space-8);
   justify-content: flex-end;
-  margin-bottom: 0.75rem;
+  margin-bottom: var(--space-12);
 }
 
 .ui-table-page {
@@ -280,7 +280,7 @@ export default defineComponent({
 :deep(th .th-wrap) {
   align-items: center;
   display: inline-flex;
-  gap: 0.2rem;
+  gap: var(--space-4);
 }
 
 :deep(.ui-table-detail-toggle) {
@@ -289,6 +289,6 @@ export default defineComponent({
 
 :deep(tr.detail td) {
   background: var(--surface-sunken);
-  padding: 1rem 1.25rem;
+  padding: var(--space-16) var(--space-24);
 }
 </style>

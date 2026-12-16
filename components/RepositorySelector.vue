@@ -58,6 +58,6 @@ const topLevelIds = computed(() =>
 
 <style scoped>
 .repository-selector {
-  padding: 1rem 0 0.75rem;
+  padding: var(--space-16) 0 var(--space-12);
 }
 </style>

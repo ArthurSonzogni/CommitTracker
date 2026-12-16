@@ -271,7 +271,7 @@ svg {
   font-size: 0.78rem;
   line-height: 1.45;
   max-width: 280px;
-  padding: 0.45rem 0.65rem;
+  padding: var(--space-8) var(--space-12);
   pointer-events: none;
   position: absolute;
   z-index: 5;
@@ -291,7 +291,7 @@ svg {
   border-radius: 2px;
   display: inline-block;
   height: 3px;
-  margin-right: 0.3rem;
+  margin-right: var(--space-4);
   vertical-align: middle;
   width: 12px;
 }

@@ -197,19 +197,19 @@ const sortedRows = computed(() => {
 <style scoped>
 .bug-leaderboard {
   display: grid;
-  gap: 0.9rem;
+  gap: var(--space-16);
 }
 
 .loading-note {
   color: var(--muted);
-  padding: 2rem 0;
+  padding: var(--space-32) 0;
 }
 
 .bug-controls {
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1rem;
+  gap: var(--space-8) var(--space-16);
   justify-content: space-between;
 }
 
@@ -234,7 +234,7 @@ const sortedRows = computed(() => {
 .bug-table th,
 .bug-table td {
   border-bottom: 1px solid var(--line);
-  padding: 0.5rem 0.7rem;
+  padding: var(--space-8) var(--space-12);
   white-space: nowrap;
 }
 
@@ -294,7 +294,7 @@ a.bug-title:hover {
   border-radius: 50%;
   display: inline-block;
   height: 8px;
-  margin-right: 0.4rem;
+  margin-right: var(--space-8);
   width: 8px;
 }
 
@@ -307,7 +307,7 @@ a.bug-title:hover {
 .span-years {
   color: var(--muted);
   font-size: 0.76rem;
-  margin-left: 0.35rem;
+  margin-left: var(--space-4);
 }
 
 .top-cell {
@@ -318,7 +318,7 @@ a.bug-title:hover {
   color: var(--muted);
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  margin-left: 0.25rem;
+  margin-left: var(--space-4);
 }
 
 .more-btn {

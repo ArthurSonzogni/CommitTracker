@@ -132,13 +132,13 @@ onMounted(() => {
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1rem;
+  gap: var(--space-8) var(--space-16);
 }
 
 .options {
   align-items: center;
   display: flex;
   flex: 0 0 auto;
-  gap: 1rem;
+  gap: var(--space-16);
 }
 </style>

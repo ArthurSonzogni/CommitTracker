@@ -1480,7 +1480,7 @@ onBeforeUnmount(() => {
 .playback-nav {
   align-items: center;
   display: flex;
-  gap: 0.5rem;
+  gap: var(--space-8);
 }
 
 .controls-row {
@@ -1504,8 +1504,8 @@ onBeforeUnmount(() => {
 .scrubber-row {
   align-items: center;
   display: flex;
-  gap: 0.65rem;
-  margin: 0.5rem 0 0.25rem;
+  gap: var(--space-12);
+  margin: var(--space-8) 0 var(--space-4);
 }
 
 .scrubber-slider {

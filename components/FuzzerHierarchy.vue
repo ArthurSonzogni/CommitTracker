@@ -73,7 +73,7 @@ let authors_accu = computed(() => {
 
 <style scoped>
   .recursive-list {
-    margin: 5px 0 0 1em;
+    margin: var(--space-4) 0 0 1em;
     background-color: rgba(0,0,0,0.05);
     border-radius: 15px 0 0 15px;
   }
@@ -81,7 +81,7 @@ let authors_accu = computed(() => {
   .clickable_area {
     display: flex;
     align-items: center;
-    padding: 10px;
+    padding: var(--space-12);
     cursor: pointer;
     transition: background-color 0.2s;
   }

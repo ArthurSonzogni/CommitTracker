@@ -606,14 +606,14 @@ onUnmounted(() => {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: var(--space-12);
   min-height: 0;
 }
 
 .map-toolbar {
   align-items: center;
   display: flex;
-  gap: 0.75rem;
+  gap: var(--space-12);
 }
 
 .map-search {
@@ -622,7 +622,7 @@ onUnmounted(() => {
 
 .map-zoom {
   display: flex;
-  gap: 0.25rem;
+  gap: var(--space-4);
   margin-left: auto;
 }
 
@@ -658,10 +658,10 @@ canvas {
   display: flex;
   flex-direction: column;
   font-size: 0.85rem;
-  gap: 0.2rem;
+  gap: var(--space-4);
   left: 0.75rem;
   max-width: calc(100% - 1.5rem);
-  padding: 0.6rem 0.8rem;
+  padding: var(--space-8) var(--space-12);
   position: absolute;
   top: 0.75rem;
 }
@@ -669,7 +669,7 @@ canvas {
 .map-card-community {
   align-items: center;
   display: flex;
-  gap: 0.4rem;
+  gap: var(--space-8);
 }
 
 .map-card-hint {
@@ -687,7 +687,7 @@ canvas {
 .map-communities {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: var(--space-8);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -703,8 +703,8 @@ canvas {
   display: flex;
   font: inherit;
   font-size: 0.8rem;
-  gap: 0.4rem;
-  padding: 0.25rem 0.7rem;
+  gap: var(--space-8);
+  padding: var(--space-4) var(--space-12);
 }
 
 .map-communities button:hover {

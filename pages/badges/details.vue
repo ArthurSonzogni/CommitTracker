@@ -226,7 +226,7 @@ useSeoMeta({
 .cards {
   display: flex;
   flex-wrap: wrap;
-  margin: 1rem;
+  margin: var(--space-16);
 }
 
 </style>

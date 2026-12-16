@@ -449,6 +449,6 @@ onMounted(() => {
 
 <style scoped>
 .line-chart {
-  margin-top: 2rem;
+  margin-top: var(--space-32);
 }
 </style>

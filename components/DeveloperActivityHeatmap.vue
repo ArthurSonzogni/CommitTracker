@@ -356,16 +356,16 @@ const hideTooltip = () => {
 
 <style scoped>
 .developer-activity {
-  margin-bottom: 3rem;
+  margin-bottom: var(--space-48);
 }
 
 .activity-header {
   align-items: flex-end;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem 1.25rem;
+  gap: var(--space-12) var(--space-24);
   justify-content: space-between;
-  margin-bottom: 0.9rem;
+  margin-bottom: var(--space-16);
 }
 
 .activity-title-group .title {
@@ -383,7 +383,7 @@ const hideTooltip = () => {
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   color: var(--muted);
-  padding: 1.5rem;
+  padding: var(--space-24);
 }
 
 .activity-panel {
@@ -392,28 +392,28 @@ const hideTooltip = () => {
   border-radius: var(--radius-lg);
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
-  padding: 1.1rem 1.25rem;
+  gap: var(--space-24);
+  padding: var(--space-16) var(--space-24);
 }
 
 .activity-block-weekly {
   border-top: 1px solid var(--line);
-  padding-top: 1rem;
+  padding-top: var(--space-16);
 }
 
 .block-head {
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1rem;
+  gap: var(--space-8) var(--space-16);
   justify-content: space-between;
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--space-8);
 }
 
 .block-heading {
   align-items: baseline;
   display: flex;
-  gap: 0.55rem;
+  gap: var(--space-8);
 }
 
 .block-title {
@@ -440,7 +440,7 @@ const hideTooltip = () => {
   color: var(--muted);
   display: flex;
   font-size: 0.75rem;
-  gap: 0.28rem;
+  gap: var(--space-4);
 }
 
 .legend-swatch {
@@ -578,7 +578,7 @@ const hideTooltip = () => {
   color: var(--tooltip-ink);
   font-size: 0.78rem;
   line-height: 1.35;
-  padding: 0.45rem 0.65rem;
+  padding: var(--space-8) var(--space-12);
   pointer-events: none;
   position: fixed;
   white-space: nowrap;

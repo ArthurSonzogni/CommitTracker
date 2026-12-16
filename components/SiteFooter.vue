@@ -54,16 +54,16 @@ const ago = computed(() => {
   display: flex;
   flex-wrap: wrap;
   font-size: 0.8rem;
-  gap: 0.5rem 1.5rem;
+  gap: var(--space-8) var(--space-24);
   justify-content: space-between;
-  margin-top: 2rem;
-  padding: 1.25rem var(--gutter);
+  margin-top: var(--space-32);
+  padding: var(--space-24) var(--gutter);
 }
 
 .footer-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem 1.25rem;
+  gap: var(--space-8) var(--space-24);
 }
 
 .site-footer a {

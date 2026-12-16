@@ -687,8 +687,8 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.6rem;
-  padding: 2.75rem 1.5rem;
+  gap: var(--space-8);
+  padding: var(--space-48) var(--space-24);
   border: 1px dashed var(--line-strong);
   border-radius: var(--radius-lg);
   color: var(--muted);
@@ -699,7 +699,7 @@ onBeforeUnmount(() => {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  padding: 1.25rem 1.35rem;
+  padding: var(--space-24) var(--space-24);
   box-shadow: var(--shadow-xs);
 }
 
@@ -707,7 +707,7 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 1rem;
+  gap: var(--space-16);
   flex-wrap: wrap;
 }
 
@@ -719,7 +719,7 @@ onBeforeUnmount(() => {
 }
 
 .section-subtitle {
-  margin: 0.2rem 0 0;
+  margin: var(--space-4) 0 0;
   font-size: 0.88rem;
   color: var(--muted);
 }
@@ -740,14 +740,14 @@ onBeforeUnmount(() => {
 .rhythm-grid {
   display: grid;
   grid-template-columns: 2.6rem minmax(440px, 1fr) 6.5rem;
-  gap: 0.3rem 0.65rem;
+  gap: var(--space-4) var(--space-12);
   align-items: center;
 }
 
 .rhythm-hours {
   display: grid;
   grid-template-columns: repeat(24, minmax(0, 1fr));
-  gap: 3px;
+  gap: var(--space-4);
 }
 
 .rhythm-hour-label {
@@ -779,7 +779,7 @@ onBeforeUnmount(() => {
 .rhythm-cells {
   display: grid;
   grid-template-columns: repeat(24, minmax(0, 1fr));
-  gap: 3px;
+  gap: var(--space-4);
 }
 
 .rhythm-cell {
@@ -797,7 +797,7 @@ onBeforeUnmount(() => {
 .rhythm-share {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: var(--space-8);
 }
 
 .rhythm-share-bar-track {
@@ -835,7 +835,7 @@ onBeforeUnmount(() => {
   background: var(--surface);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
-  padding: 0.45rem 0.7rem;
+  padding: var(--space-8) var(--space-12);
   box-shadow: var(--shadow-lg);
   white-space: nowrap;
 }

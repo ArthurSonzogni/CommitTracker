@@ -260,7 +260,7 @@ onMounted(loadViews);
 
 .quarters th,
 .quarters td {
-  padding: 0.3rem 0.5rem;
+  padding: var(--space-4) var(--space-8);
   vertical-align: middle;
   white-space: nowrap;
 }
@@ -295,7 +295,7 @@ onMounted(loadViews);
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 0 0.5rem;
+  gap: 0 var(--space-8);
   white-space: normal;
 }
 
@@ -314,7 +314,7 @@ onMounted(loadViews);
 @media (max-width: 600px) {
   .quarters th,
   .quarters td {
-    padding: 0.3rem 0.25rem;
+    padding: var(--space-4) var(--space-4);
   }
 }
 

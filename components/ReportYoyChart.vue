@@ -329,7 +329,7 @@ svg {
   font-size: 0.78rem;
   line-height: 1.45;
   max-width: 280px;
-  padding: 0.45rem 0.65rem;
+  padding: var(--space-8) var(--space-12);
   pointer-events: none;
   position: absolute;
   z-index: 5;
@@ -348,6 +348,6 @@ svg {
 .note {
   color: var(--muted);
   font-size: 0.78rem;
-  margin-top: 0.35rem;
+  margin-top: var(--space-4);
 }
 </style>

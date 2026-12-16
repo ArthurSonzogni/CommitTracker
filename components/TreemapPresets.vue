@@ -204,16 +204,16 @@ watch(() => props.repository, async (repository) => {
 <style scoped>
 /* Aligned with the controls above. Shared-hairline grid like the home page. */
 .treemap-presets {
-  padding: 0 1.5rem 2rem;
+  padding: 0 var(--space-24) var(--space-32);
 }
 
 .intro-row {
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: var(--space-12);
   justify-content: space-between;
-  margin-bottom: 0.85rem;
+  margin-bottom: var(--space-12);
 }
 
 .intro {
@@ -231,8 +231,8 @@ watch(() => props.repository, async (repository) => {
   display: inline-flex;
   font-size: 0.82rem;
   font-weight: 560;
-  gap: 0.35rem;
-  padding: 0.25rem 0.75rem;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-12);
   text-decoration: none;
 }
 
@@ -269,7 +269,7 @@ watch(() => props.repository, async (repository) => {
   display: flex;
   flex-direction: column;
   margin: 0 -1px -1px 0;
-  padding: 1.25rem 1.4rem;
+  padding: var(--space-24) var(--space-24);
 }
 
 h2 {
@@ -283,7 +283,7 @@ h2 {
   color: var(--muted);
   font-size: 0.85rem;
   line-height: 1.45;
-  margin: 0.2rem 0 0.75rem;
+  margin: var(--space-4) 0 var(--space-12);
 }
 
 .preset-list {
@@ -291,7 +291,7 @@ h2 {
   flex-direction: column;
   gap: 1px;
   list-style: none;
-  margin: 0 -0.5rem;
+  margin: 0 calc(-1 * var(--space-8));
   padding: 0;
 }
 
@@ -299,9 +299,9 @@ h2 {
   align-items: baseline;
   border-radius: var(--radius-sm);
   display: flex;
-  gap: 0.5rem;
+  gap: var(--space-8);
   justify-content: space-between;
-  padding: 0.3rem 0.5rem;
+  padding: var(--space-4) var(--space-8);
   position: relative;
   transition: background 0.12s;
 }

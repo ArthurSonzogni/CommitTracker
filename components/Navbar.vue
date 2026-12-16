@@ -304,7 +304,7 @@ const onToggleTheme = (event: MouseEvent) => {
 }
 
 .brand {
-  gap: 0.55rem;
+  gap: var(--space-8);
 }
 
 .brand-mark {
@@ -389,9 +389,9 @@ const onToggleTheme = (event: MouseEvent) => {
   cursor: pointer;
   display: flex;
   font-size: 0.8rem;
-  gap: 0.4rem;
+  gap: var(--space-8);
   height: 2rem;
-  padding: 0 0.4rem 0 0.7rem;
+  padding: 0 var(--space-8) 0 var(--space-12);
   transition: border-color 0.15s, color 0.15s;
 }
 
@@ -401,7 +401,7 @@ const onToggleTheme = (event: MouseEvent) => {
 }
 
 .search-pill span {
-  margin-right: 0.75rem;
+  margin-right: var(--space-12);
 }
 
 .search-pill kbd {
@@ -409,7 +409,7 @@ const onToggleTheme = (event: MouseEvent) => {
   border-radius: 999px;
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  padding: 0.1rem 0.45rem;
+  padding: 0.1rem var(--space-8);
 }
 
 /* On narrow desktops, the menu drops its icons, so that it fits on one line. */
@@ -423,7 +423,7 @@ const onToggleTheme = (event: MouseEvent) => {
 @media (min-width: 1024px) and (max-width: 1279px) {
   .navbar-item:not(.has-dropdown),
   .navbar-link {
-    padding-left: 0.5rem;
+    padding-left: var(--space-8);
   }
 
   .navbar-link:not(.is-arrowless) {
@@ -431,7 +431,7 @@ const onToggleTheme = (event: MouseEvent) => {
   }
 
   .navbar-item:not(.has-dropdown) {
-    padding-right: 0.5rem;
+    padding-right: var(--space-8);
   }
 
   .search-pill {

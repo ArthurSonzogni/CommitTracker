@@ -89,10 +89,10 @@ defineProps<{
 
 .notes ul {
   list-style: disc;
-  margin: 0.5rem 0 0 1.2rem;
+  margin: var(--space-8) 0 0 var(--space-16);
 }
 
 .notes li + li {
-  margin-top: 0.3rem;
+  margin-top: var(--space-4);
 }
 </style>

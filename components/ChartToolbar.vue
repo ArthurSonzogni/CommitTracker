@@ -84,8 +84,8 @@ defineEmits<{
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 560;
-  gap: 0.22rem;
-  padding: 0.2rem 0.42rem;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-8);
   transition: background 0.12s, color 0.12s;
 }
 

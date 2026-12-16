@@ -252,8 +252,8 @@ watch(() => props.developer, () => turn(0));
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.5rem;
-  margin: 2rem 0;
+  gap: var(--space-24);
+  margin: var(--space-32) 0;
   font-family: Georgia, "Times New Roman", serif;
 }
 
@@ -329,9 +329,9 @@ watch(() => props.developer, () => turn(0));
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
+  gap: var(--space-16);
   text-align: center;
-  padding: 1rem;
+  padding: var(--space-16);
 }
 
 .cover-title {
@@ -485,7 +485,7 @@ watch(() => props.developer, () => turn(0));
 .book-controls {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: var(--space-16);
   font-family: var(--font-sans);
 }
 

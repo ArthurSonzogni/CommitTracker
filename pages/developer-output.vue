@@ -811,13 +811,13 @@ const sizeTable = computed(() => Object.entries(group.value!.commit_size)
 <style scoped>
 .report-stack {
   display: grid;
-  gap: 1.75rem;
+  gap: var(--space-32);
   grid-template-columns: minmax(0, 1fr);
 }
 
 .page-head,
 .group-bar {
-  margin-bottom: 1.75rem;
+  margin-bottom: var(--space-32);
 }
 
 .group-bar {
@@ -825,9 +825,9 @@ const sizeTable = computed(() => Object.entries(group.value!.commit_size)
   border-bottom: 1px solid var(--line);
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem 1.5rem;
+  gap: var(--space-12) var(--space-24);
   justify-content: space-between;
-  padding-bottom: 0.9rem;
+  padding-bottom: var(--space-16);
 }
 
 /* On large screens, the parameters are in the column on the left: their
@@ -840,7 +840,7 @@ const sizeTable = computed(() => Object.entries(group.value!.commit_size)
   .group-bar {
     border-bottom: none;
     display: grid;
-    gap: 1.5rem;
+    gap: var(--space-24);
     margin-bottom: 0;
     padding-bottom: 0;
   }
@@ -867,19 +867,19 @@ const sizeTable = computed(() => Object.entries(group.value!.commit_size)
   .repo-groups {
     align-items: start;
     display: grid;
-    gap: 0.65rem;
+    gap: var(--space-12);
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   }
 
   .repo-group.smaller {
     border-right: 1px solid var(--line);
     order: -1;
-    padding-right: 0.65rem;
+    padding-right: var(--space-12);
   }
 
   .repo-group :deep(.chip-track .chip) {
     min-width: 0;
-    padding: 0 0.45rem;
+    padding: 0 var(--space-8);
     width: 100%;
   }
 }
@@ -899,7 +899,7 @@ const sizeTable = computed(() => Object.entries(group.value!.commit_size)
 
 .page-head {
   display: grid;
-  gap: 0.35rem;
+  gap: var(--space-4);
 }
 
 .title {
@@ -917,8 +917,8 @@ const sizeTable = computed(() => Object.entries(group.value!.commit_size)
 .caveat-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
-  margin-top: 0.5rem;
+  gap: var(--space-8) var(--space-24);
+  margin-top: var(--space-8);
 }
 
 .caveat-note {
@@ -926,7 +926,7 @@ const sizeTable = computed(() => Object.entries(group.value!.commit_size)
   color: var(--muted);
   display: inline-flex;
   font-size: 0.84rem;
-  gap: 0.35rem;
+  gap: var(--space-4);
   line-height: 1.4;
   margin: 0;
 }
@@ -937,7 +937,7 @@ const sizeTable = computed(() => Object.entries(group.value!.commit_size)
 
 .selector {
   display: grid;
-  gap: 0.4rem;
+  gap: var(--space-8);
   justify-items: start;
   min-width: 0;
 }
@@ -953,13 +953,13 @@ const sizeTable = computed(() => Object.entries(group.value!.commit_size)
 
 .repo-groups {
   display: grid;
-  gap: 0.65rem;
+  gap: var(--space-12);
   width: 100%;
 }
 
 .repo-group {
   display: grid;
-  gap: 0.3rem;
+  gap: var(--space-4);
   min-width: 0;
 }
 
@@ -969,7 +969,7 @@ const sizeTable = computed(() => Object.entries(group.value!.commit_size)
   display: inline-flex;
   font-size: 0.7rem;
   font-weight: 600;
-  gap: 0.25rem;
+  gap: var(--space-4);
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -993,10 +993,10 @@ const sizeTable = computed(() => Object.entries(group.value!.commit_size)
   align-content: start;
   border-top: 1px solid var(--line);
   display: grid;
-  gap: 0.85rem;
+  gap: var(--space-12);
   grid-template-columns: minmax(0, 1fr);
   min-width: 0;
-  padding-top: 1.5rem;
+  padding-top: var(--space-24);
 }
 
 .panel:first-of-type {
@@ -1032,7 +1032,7 @@ const sizeTable = computed(() => Object.entries(group.value!.commit_size)
 /* The size of the commits: the chart, and the facts beside it. */
 .size-layout {
   display: grid;
-  gap: 1.5rem;
+  gap: var(--space-24);
   grid-template-columns: minmax(0, 1fr) 260px;
 }
 
@@ -1045,7 +1045,7 @@ const sizeTable = computed(() => Object.entries(group.value!.commit_size)
 .size-facts {
   align-content: start;
   display: grid;
-  gap: 1rem;
+  gap: var(--space-16);
   margin: 0;
 }
 
@@ -1064,7 +1064,7 @@ const sizeTable = computed(() => Object.entries(group.value!.commit_size)
 
 .trait-facts {
   display: grid;
-  gap: 0.75rem 1.25rem;
+  gap: var(--space-12) var(--space-24);
   grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
   margin: 0;
 }
@@ -1097,7 +1097,7 @@ const sizeTable = computed(() => Object.entries(group.value!.commit_size)
 .switches {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1rem;
+  gap: var(--space-8) var(--space-16);
 }
 
 /* On narrow screens, a switch scrolls instead of widening the page. */
@@ -1112,14 +1112,14 @@ const sizeTable = computed(() => Object.entries(group.value!.commit_size)
   display: flex;
   flex-wrap: wrap;
   font-size: 0.8rem;
-  gap: 0.35rem 1.1rem;
+  gap: var(--space-4) var(--space-16);
 }
 
 .legend-box {
   border-radius: 2px;
   display: inline-block;
   height: 10px;
-  margin-right: 0.4rem;
+  margin-right: var(--space-8);
   vertical-align: baseline;
   width: 14px;
 }
@@ -1141,7 +1141,7 @@ const sizeTable = computed(() => Object.entries(group.value!.commit_size)
   border-radius: 2px;
   display: inline-block;
   height: 3px;
-  margin-right: 0.4rem;
+  margin-right: var(--space-8);
   vertical-align: middle;
   width: 16px;
 }
@@ -1151,7 +1151,7 @@ const sizeTable = computed(() => Object.entries(group.value!.commit_size)
   border-radius: 50%;
   display: inline-block;
   height: 10px;
-  margin-right: 0.4rem;
+  margin-right: var(--space-8);
   vertical-align: baseline;
   width: 10px;
 }
@@ -1170,7 +1170,7 @@ const sizeTable = computed(() => Object.entries(group.value!.commit_size)
   border-radius: 4px;
   display: inline-block;
   height: 7px;
-  margin-right: 0.4rem;
+  margin-right: var(--space-8);
   vertical-align: middle;
   width: 22px;
 }

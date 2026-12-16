@@ -96,7 +96,7 @@ onBeforeUnmount(() => document.removeEventListener("click", onDocumentClick));
   inset: auto;
   margin: 0;
   overflow: visible;
-  padding: 4px 0 0;
+  padding: var(--space-4) 0 0;
   position: fixed;
   position-area: bottom span-right;
   position-try-fallbacks: flip-block;
