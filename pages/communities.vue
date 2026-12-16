@@ -282,6 +282,6 @@ onBeforeUnmount(() => {
 
 .zoom {
   margin-top: 0;
-  padding: var(--page-top-gap) 1.5rem 0.75rem;
+  padding: var(--page-top-gap) var(--gutter) 0.75rem;
 }
 </style>

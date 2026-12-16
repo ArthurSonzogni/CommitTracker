@@ -113,12 +113,12 @@ const barWidth = (count: number, ranking: Ranking) => {
 
 <style scoped>
 .highlights-section {
-  padding: 0 1.25rem 4rem;
+  padding: 0 var(--gutter) 4rem;
 }
 
 @media (min-width: 769px) {
   .highlights-section {
-    padding: 0 1.5rem 4rem;
+    padding: 0 var(--gutter) 4rem;
   }
 }
 

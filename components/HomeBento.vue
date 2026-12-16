@@ -306,12 +306,12 @@ onMounted(async () => {
 
 <style scoped>
 .bento-section {
-  padding: 0.5rem 1.25rem 3rem;
+  padding: 0.5rem var(--gutter) 3rem;
 }
 
 @media (min-width: 769px) {
   .bento-section {
-    padding: 0.5rem 1.5rem 3.5rem;
+    padding: 0.5rem var(--gutter) 3.5rem;
   }
 }
 

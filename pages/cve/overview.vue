@@ -270,7 +270,7 @@
                 <td
                   v-for="project in project_list"
                   :key="project"
-                  class="col-total"
+                  class="project-total"
                 >
                   {{ data.projectTotals[project] || "" }}
                 </td>
@@ -986,6 +986,11 @@ const projection = computed(() => {
 .project-cell {
   vertical-align: middle;
   padding: 0.25rem 0.4rem !important;
+}
+
+/* Left-aligned like the dots and the header of the project column. */
+.project-total {
+  font-variant-numeric: tabular-nums;
 }
 
 .dots {

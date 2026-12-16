@@ -35,6 +35,9 @@
   --nav-ink-muted: rgba(255, 255, 255, 0.72);
   --nav-hover: rgba(255, 255, 255, 0.14);
 
+  /* Side margin of the page, shared by every page, the navbar and the footer. */
+  --gutter: 1rem;
+
   --radius-sm: 6px;
   --radius: 9px;
   --radius-lg: 14px;
@@ -73,6 +76,12 @@
   --tooltip-ink: #ffffff;
 
   color-scheme: light;
+}
+
+@media (min-width: 769px) {
+  :root {
+    --gutter: 1.5rem;
+  }
 }
 
 /* Dark theme: data-theme on <html> is resolved before first paint in
@@ -292,13 +301,29 @@ h2.title:not(.is-1):not(.is-2):not(.is-3):not(.is-4):not(.is-5):not(.is-6) {
 }
 
 .section {
-  padding: var(--page-top-gap) 1.25rem 2.5rem;
+  padding: var(--page-top-gap) var(--gutter) 2.5rem;
 }
 
 @media (min-width: 769px) {
   .section {
-    padding: var(--page-top-gap) 1.5rem 3rem;
+    padding-bottom: 3rem;
   }
+}
+
+/* Page content: centered, at most 1280px wide. Below that, it follows the
+ * gutter like the full-width parts of the page. */
+.container {
+  max-width: 1280px;
+}
+
+/* Readable line length: paragraphs stop at about 70 characters, while charts
+ * and tables keep the full width. */
+main p {
+  max-width: 70ch;
+}
+
+main p.has-text-centered {
+  margin-inline: auto;
 }
 
 /* Buttons ------------------------------------------------------------------ */
@@ -862,6 +887,8 @@ button.dropdown-item:hover {
   background: var(--nav-bg);
   border-bottom: 1px solid var(--nav-bg);
   min-height: 3.5rem;
+  /* The items are padded by 0.75rem: their content aligns on the gutter. */
+  padding-inline: calc(var(--gutter) - 0.75rem);
 }
 
 .navbar.site-navbar .navbar-item,

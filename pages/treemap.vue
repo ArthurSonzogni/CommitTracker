@@ -559,7 +559,7 @@ section {
 }
 
 .treemap-top {
-  margin: var(--page-top-gap) 1.5rem 1.5rem;
+  margin: var(--page-top-gap) var(--gutter) 1.5rem;
 }
 
 .treemap-frame {

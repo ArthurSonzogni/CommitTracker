@@ -87,6 +87,7 @@
             :field="column.field"
             :label="column.label"
             :td-attrs="tdAttrs"
+            numeric
             sortable
           >
             <template v-slot="props">

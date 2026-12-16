@@ -123,12 +123,12 @@ main().catch(() => {})
 
 <style scoped>
 .home-hero {
-  padding: 2.75rem 1.25rem 2rem;
+  padding: 2.75rem var(--gutter) 2rem;
 }
 
 @media (min-width: 769px) {
   .home-hero {
-    padding: 4rem 1.5rem 2.5rem;
+    padding: 4rem var(--gutter) 2.5rem;
   }
 }
 

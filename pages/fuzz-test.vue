@@ -115,7 +115,7 @@
         <h2 class="title">Leaderboard</h2>
         <UiTable :data="leaderboard" hoverable striped>
 
-          <UiTableColumn field="count" label="Fuzzers" v-slot="props">
+          <UiTableColumn field="count" label="Fuzzers" v-slot="props" numeric>
             {{ props.row.count }}
           </UiTableColumn>
 

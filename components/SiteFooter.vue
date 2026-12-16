@@ -57,7 +57,7 @@ const ago = computed(() => {
   gap: 0.5rem 1.5rem;
   justify-content: space-between;
   margin-top: 2rem;
-  padding: 1.25rem 1.5rem;
+  padding: 1.25rem var(--gutter);
 }
 
 .footer-links {
