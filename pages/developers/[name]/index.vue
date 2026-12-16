@@ -321,6 +321,7 @@ const load = async () => {
   }
 };
 watch(name, load, { immediate: true });
+onBeforeUnmount(() => { requestId++; });
 
 const commitStyle = computed(() => {
   const authored = primaryCommits.value.filter(c => c.kind === "author");
