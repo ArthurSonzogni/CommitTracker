@@ -166,7 +166,8 @@ const barWidth = (count: number, ranking: Ranking) => {
 }
 
 .highlight.is-organizations {
-  --bar-color: color-mix(in srgb, var(--accent) 13%, transparent);
+  /* Neutral: purple is kept for what is clickable. */
+  --bar-color: color-mix(in srgb, var(--ink) 7%, transparent);
 }
 
 .highlight h3 {
