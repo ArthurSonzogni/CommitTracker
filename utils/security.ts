@@ -1,6 +1,7 @@
 // Shared types, formatters, and linear burn-down projection helpers for /security.
 
 import { format } from 'd3-format';
+import { seriesTextColor } from '~/utils/palette';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -367,7 +368,7 @@ export const basisLabel = (b: TrendBasis) => (b === '90d' ? '90d' : b === '1y' ?
 export const repoChipStyle = (color: string, active: boolean) =>
   active
     ? {
-        color,
+        color: seriesTextColor(color),
         borderColor: `color-mix(in srgb, ${color} 55%, var(--line))`,
         background: `color-mix(in srgb, ${color} 10%, var(--surface))`,
       }

@@ -37,6 +37,7 @@ import {curveMonotoneX} from "d3-shape"
 import {curveLinear} from "d3-shape"
 import { chromeReleases } from "~/utils/chrome-releases";
 import { exportRowsAsCsv, exportSvgAsPng, exportSvgAsSvg } from "~/utils/chartExport";
+import { seriesTextColor } from "~/utils/palette";
 
 const { $color } = useNuxtApp();
 
@@ -393,7 +394,7 @@ const render = () => {
               .attr("y", -6)
               .attr("text-anchor", d => x(d.x) < 140 ? "start" : "end")
               .attr("alignment-baseline", "bottom")
-              .style("fill", d => colorFor(d))
+              .style("fill", d => seriesTextColor(colorFor(d)))
               .text(d => d.label + ":  " + formatValue(d.y));
 
             group.append("circle")
@@ -409,7 +410,7 @@ const render = () => {
               .select("text")
               .attr("x", d => x(d.x) < 140 ? 6 : -6)
               .attr("text-anchor", d => x(d.x) < 140 ? "start" : "end")
-              .style("fill", d => colorFor(d))
+              .style("fill", d => seriesTextColor(colorFor(d)))
               .text(d => d.label + ":  " + formatValue(d.y));
             update
               .select("circle")
@@ -528,7 +529,7 @@ const render = () => {
 
       const texts = g.select("text")
         .text(d => d.text)
-        .style("fill", d => d.color);
+        .style("fill", d => seriesTextColor(d.color));
 
       const boxPos = endLabeled.map((d, i) => {
         const node = texts.nodes()[i] as SVGTextElement | undefined;
@@ -598,7 +599,7 @@ const render = () => {
           .attr("x", 18)
           .attr("font-size", "12px")
           .attr("font-weight", "bold")
-          .style("fill", d => colorFor(d))
+          .style("fill", d => seriesTextColor(colorFor(d)))
           .style("text-decoration", d => hiddenSeries.value.has(d.label) ? "line-through" : null)
           .text(d => d.label + (d.extra_label || ""));
         return group;
@@ -610,7 +611,7 @@ const render = () => {
           .attr("stroke-dasharray", d => d.dashed ? "4 2.5" : null)
           .style("stroke", d => colorFor(d));
         update.select("text")
-          .style("fill", d => colorFor(d))
+          .style("fill", d => seriesTextColor(colorFor(d)))
           .style("text-decoration", d => hiddenSeries.value.has(d.label) ? "line-through" : null)
           .text(d => d.label + (d.extra_label || ""));
         if (!props.animate) {

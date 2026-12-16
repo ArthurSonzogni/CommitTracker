@@ -372,7 +372,7 @@ table th:not([align]) {
 }
 
 table th {
-  color: #363636;
+  color: var(--ink);
 }
 
 @-webkit-keyframes spinAround {
@@ -1051,7 +1051,7 @@ a.box:active {
 }
 
 .content table th {
-  color: #363636;
+  color: var(--ink);
 }
 
 .content table th:not([align]) {
@@ -1061,7 +1061,7 @@ a.box:active {
 .content table thead td,
 .content table thead th {
   border-width: 0 0 2px;
-  color: #363636;
+  color: var(--ink);
 }
 
 .content table tbody tr:last-child td,

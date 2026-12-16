@@ -67,7 +67,7 @@ const resolveBackgroundHex = (background: string): string => {
   return background;
 };
 
-// The text color, white or near black, with the most contrast on `background`
+// The text color, white or black, with the most contrast on `background`
 // (a #rrggbb color or a var(--series-N) token).
 export const textColorOn = (background: string): string => {
   const hex = resolveBackgroundHex(background);
@@ -78,9 +78,14 @@ export const textColorOn = (background: string): string => {
     .map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
     .map(c => c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
   const luminance = 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
-  // Contrast with white is 1.05 / (L + 0.05), with #111 is (L + 0.05) / 0.056.
-  return 1.05 / (luminance + 0.05) >= (luminance + 0.05) / 0.056 ? "white" : "#111";
+  // Contrast with white is 1.05 / (L + 0.05), with black is (L + 0.05) / 0.05.
+  return 1.05 / (luminance + 0.05) >= (luminance + 0.05) / 0.05 ? "white" : "black";
 };
+
+// Text drawn in a chart color: mixed with the text color, it keeps its hue and
+// reads at 4.5:1 or more in both themes (like the .series-text CSS class).
+export const seriesTextColor = (color: string): string =>
+  `color-mix(in srgb, ${color} 55%, var(--ink))`;
 
 export const tagChipStyle = (key: string): { backgroundColor: string; color: string } => {
   const backgroundColor = seriesColor(key);

@@ -4,12 +4,12 @@
     <div v-if="hover" class="roi-tooltip" :style="tooltipStyle">
       <div class="roi-tt-head">{{ hover.period }}</div>
       <div class="roi-tt-row">
-        <span style="color: var(--series-8)">Browser / Non-Renderer UAF:</span>
-        <strong style="color: var(--series-8)">{{ hover.browserText }}</strong>
+        <span class="series-text" style="--series-color: var(--series-8)">Browser / Non-Renderer UAF:</span>
+        <strong class="series-text" style="--series-color: var(--series-8)">{{ hover.browserText }}</strong>
       </div>
       <div class="roi-tt-row">
-        <span style="color: var(--series-2)">Blink / V8 / Renderer UAF:</span>
-        <strong style="color: var(--series-2)">{{ hover.rendererText }}</strong>
+        <span class="series-text" style="--series-color: var(--series-2)">Blink / V8 / Renderer UAF:</span>
+        <strong class="series-text" style="--series-color: var(--series-2)">{{ hover.rendererText }}</strong>
       </div>
       <div class="roi-tt-row">
         <span>Combined UAF share:</span>
@@ -17,14 +17,15 @@
       </div>
       <hr class="roi-tt-sep" />
       <div class="roi-tt-row">
-        <span style="color: var(--series-1)">raw_ptr + raw_ref:</span>
-        <strong style="color: var(--series-1)">{{ fmtInt(hover.rawPtrTotal) }}</strong>
+        <span class="series-text" style="--series-color: var(--series-1)">raw_ptr + raw_ref:</span>
+        <strong class="series-text" style="--series-color: var(--series-1)">{{ fmtInt(hover.rawPtrTotal) }}</strong>
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import { seriesTextColor } from '~/utils/palette';
 import { format } from 'd3-format';
 import { max } from 'd3-array';
 import { scaleBand, scaleLinear } from 'd3-scale';
@@ -202,7 +203,7 @@ const renderChart = () => {
     .attr('text-anchor', 'end')
     .attr('font-size', '11px')
     .attr('font-weight', '650')
-    .style('fill', 'var(--series-1)')
+    .style('fill', seriesTextColor('var(--series-1)'))
     .style('paint-order', 'stroke')
     .style('stroke', 'var(--surface)')
     .style('stroke-width', '3px')
@@ -266,6 +267,7 @@ watch([() => props.rows, () => props.metric, () => props.granularity], () => {
 
 .roi-tooltip {
   background: var(--tooltip-bg);
+  --series-text-base: var(--tooltip-ink);
   border-radius: var(--radius);
   box-shadow: var(--shadow-lg);
   color: var(--tooltip-ink);

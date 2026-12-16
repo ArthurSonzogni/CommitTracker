@@ -70,7 +70,7 @@
           <div class="repo-mini-pills mb-2">
             <span v-for="r in danglingPointers.repos" :key="r.repo" class="repo-mini-pill">
               <span class="repo-dot" :style="{ background: r.color }" />
-              <span class="repo-pill-label" :style="{ color: r.color }">{{ r.label }}:</span>
+              <span class="series-text repo-pill-label" :style="{ '--series-color': r.color }">{{ r.label }}:</span>
               <strong>{{ fmtInt(r.current) }}</strong>
             </span>
           </div>
@@ -97,7 +97,7 @@
               <div class="dir-main">
                 <span class="repo-tag" :style="{ borderColor: d.repoColor }">
                   <span class="repo-dot" :style="{ background: d.repoColor }" />
-                  <span :style="{ color: d.repoColor }">{{ d.repoLabel }}</span>
+                  <span class="series-text" :style="{ '--series-color': d.repoColor }">{{ d.repoLabel }}</span>
                 </span>
                 <NuxtLink :to="d.treemapUrl" class="dir-link">
                   <code>{{ d.path }}/</code>

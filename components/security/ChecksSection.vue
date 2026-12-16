@@ -43,10 +43,10 @@
           </span>
         </div>
         <div class="stat-pill">
-          <span class="stat-label" style="color: var(--series-3)">
+          <span class="series-text stat-label" style="--series-color: var(--series-3)">
             <strong><code>CHECK(...)</code></strong>
           </span>
-          <strong style="color: var(--series-3)">
+          <strong class="series-text" style="--series-color: var(--series-3)">
             {{ fmtInt(invariantHardening.totals.checkCurrent) }}
           </strong>
           <span
@@ -56,10 +56,10 @@
           </span>
         </div>
         <div class="stat-pill">
-          <span class="stat-label" style="color: var(--series-2)">
+          <span class="series-text stat-label" style="--series-color: var(--series-2)">
             <strong><code>DCHECK(...)</code></strong>
           </span>
-          <strong style="color: var(--series-2)">
+          <strong class="series-text" style="--series-color: var(--series-2)">
             {{ fmtInt(invariantHardening.totals.dcheckCurrent) }}
           </strong>
           <span
@@ -75,7 +75,7 @@
           <div class="repo-mini-pills mb-2">
             <span v-for="r in invariantHardening.repos" :key="r.repo" class="repo-mini-pill">
               <span class="repo-dot" :style="{ background: r.color }" />
-              <span class="repo-pill-label" :style="{ color: r.color }">{{ r.label }}:</span>
+              <span class="series-text repo-pill-label" :style="{ '--series-color': r.color }">{{ r.label }}:</span>
               <strong>{{ r.checkSharePct.toFixed(0) }}%</strong>
               <span class="mini-delta">
                 ({{ fmtCompact(r.checkCurrent) }} C / {{ fmtCompact(r.dcheckCurrent) }} D)
@@ -108,7 +108,7 @@
               <div class="dir-main">
                 <span class="repo-tag" :style="{ borderColor: d.repoColor }">
                   <span class="repo-dot" :style="{ background: d.repoColor }" />
-                  <span :style="{ color: d.repoColor }">{{ d.repoLabel }}</span>
+                  <span class="series-text" :style="{ '--series-color': d.repoColor }">{{ d.repoLabel }}</span>
                 </span>
                 <NuxtLink :to="d.treemapUrl" class="dir-link">
                   <code>{{ d.path }}/</code>

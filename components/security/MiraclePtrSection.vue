@@ -42,11 +42,11 @@
 
       <div class="chart-card mb-5">
         <div class="roi-legend">
-          <span class="legend-item" style="color: var(--series-8)">
+          <span class="series-text legend-item" style="--series-color: var(--series-8)">
             <span class="swatch" style="background: var(--series-8)" />
             <strong>Browser / Non-Renderer UAF (MiraclePtr target)</strong>
           </span>
-          <span class="legend-item" style="color: var(--series-2)">
+          <span class="series-text legend-item" style="--series-color: var(--series-2)">
             <span class="swatch" style="background: var(--series-2)" />
             <strong>Blink / V8 / Renderer UAF</strong>
           </span>
@@ -54,7 +54,7 @@
             <span class="swatch" style="background: var(--line-strong)" />
             Non-UAF CVEs
           </span>
-          <span class="legend-item is-line" style="color: var(--series-1)">
+          <span class="series-text legend-item is-line" style="--series-color: var(--series-1)">
             <span class="line-swatch" style="border-color: var(--series-1)" />
             <strong><code>raw_ptr + raw_ref</code> across 6 repos (right axis)</strong>
           </span>
@@ -126,7 +126,7 @@
                 <td>
                   <div class="repo-cell">
                     <span class="repo-dot" :style="{ background: r.color }" />
-                    <strong :style="{ color: r.color }">{{ r.label }}</strong>
+                    <strong class="series-text" :style="{ '--series-color': r.color }">{{ r.label }}</strong>
                   </div>
                 </td>
                 <td class="has-text-right num-cell">{{ fmtInt(r.rawPtr) }}</td>
@@ -256,7 +256,7 @@
           <div class="repo-mini-pills mb-2">
             <span v-for="r in activeExclusionRepos" :key="r.repo" class="repo-mini-pill">
               <span class="repo-dot" :style="{ background: r.color }" />
-              <span class="repo-pill-label" :style="{ color: r.color }">{{ r.label }}:</span>
+              <span class="series-text repo-pill-label" :style="{ '--series-color': r.color }">{{ r.label }}:</span>
               <strong>{{ fmtInt(r.current) }}</strong>
               <span v-if="r.delta90d !== 0" class="mini-delta">
                 ({{ fmtSigned(r.delta90d) }})
@@ -286,7 +286,7 @@
               <div class="dir-main">
                 <span class="repo-tag" :style="{ borderColor: d.repoColor }">
                   <span class="repo-dot" :style="{ background: d.repoColor }" />
-                  <span :style="{ color: d.repoColor }">{{ d.repoLabel }}</span>
+                  <span class="series-text" :style="{ '--series-color': d.repoColor }">{{ d.repoLabel }}</span>
                 </span>
                 <NuxtLink :to="d.treemapUrl" class="dir-link">
                   <code>{{ d.path }}/</code>

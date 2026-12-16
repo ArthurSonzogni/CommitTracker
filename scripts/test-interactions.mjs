@@ -470,10 +470,21 @@ const tests = [
 
       // 2. Timeline label color matches line stroke color across all LineCharts
       const legendItems = [...document.querySelectorAll('g.legend')];
+      // The legend text is its swatch color, mixed with the text color to stay
+      // readable (seriesTextColor in utils/palette.ts).
+      const readableFill = (item, color) => {
+        const probe = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        item.appendChild(probe);
+        probe.style.fill = 'color-mix(in srgb, ' + color + ' 55%, var(--ink))';
+        const fill = getComputedStyle(probe).fill;
+        probe.remove();
+        return fill;
+      };
       const legendColorMismatch = legendItems.filter(item => {
         const swatch = item.querySelector('line.legend-swatch');
         const txt = item.querySelector('text');
-        return !swatch || !txt || !txt.style.fill || swatch.style.stroke !== txt.style.fill;
+        return !swatch || !txt || !txt.style.fill ||
+          getComputedStyle(txt).fill !== readableFill(item, getComputedStyle(swatch).stroke);
       });
 
       // 3. Dashed linear completion trend lines & ETA callouts on UNSAFE_TODO + DanglingUntriaged

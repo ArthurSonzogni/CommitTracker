@@ -552,8 +552,9 @@ watch(
   gap: var(--space-8);
 }
 
+/* The cell picks the text color readable on its heat color. */
 .table_link {
-  color: var(--ink);
+  color: inherit;
 }
 
 .table_link:hover {

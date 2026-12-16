@@ -22,6 +22,9 @@
   --accent-ink: #4b3a9e;
   --accent-soft: #f1eefc;
   --accent-line: #d9d1f7;
+  /* Solid fills under white text (primary buttons): 4.5:1 or more. */
+  --accent-fill: var(--accent);
+  --accent-fill-hover: var(--accent-hover);
   --ring: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
 
   /* CVE severities. High and Critical differ by lightness, not only by hue,
@@ -113,6 +116,8 @@
   --accent-ink: #c6bbff;
   --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
   --accent-line: color-mix(in srgb, var(--accent) 40%, transparent);
+  --accent-fill: #6e56cf;
+  --accent-fill-hover: #765fd9;
   --ring: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
   --nav-bg: color-mix(in srgb, var(--accent) 45%, var(--bg));
   --severity-high: #d95926;
@@ -337,6 +342,13 @@ main p.has-text-centered {
   margin-inline: auto;
 }
 
+/* Text in a chart color (--series-color): mixed with the text color, so it
+ * keeps its hue and stays readable (4.5:1 or more in both themes). The
+ * colored dot or swatch next to it carries the exact color. */
+.series-text {
+  color: color-mix(in srgb, var(--series-color) 55%, var(--series-text-base, var(--ink)));
+}
+
 /* Buttons ------------------------------------------------------------------ */
 
 .button {
@@ -378,8 +390,8 @@ main p.has-text-centered {
 .button.is-primary,
 .button.is-info,
 .button.is-link {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), var(--shadow-xs);
   color: #fff;
 }
@@ -387,14 +399,14 @@ main p.has-text-centered {
 .button.is-primary:hover,
 .button.is-info:hover,
 .button.is-link:hover {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
+  background: var(--accent-fill-hover);
+  border-color: var(--accent-fill-hover);
   color: #fff;
 }
 
 .button.is-success {
-  background: #1f8a5b;
-  border-color: #1f8a5b;
+  background: #1c8254;
+  border-color: #1c8254;
   color: #fff;
 }
 
@@ -405,8 +417,8 @@ main p.has-text-centered {
 }
 
 .button.is-danger {
-  background: #d93f4c;
-  border-color: #d93f4c;
+  background: #d33a47;
+  border-color: #d33a47;
   color: #fff;
 }
 
@@ -788,7 +800,7 @@ main p.has-text-centered {
 .tag:not(body).is-dark,
 .tag:not(body).is-black {
   background: var(--ink);
-  color: #fff;
+  color: var(--bg);
 }
 
 /* Tables ------------------------------------------------------------------- */
@@ -813,6 +825,7 @@ main p.has-text-centered {
 .table td,
 .table th {
   border-color: var(--line) !important;
+  color: var(--ink);
   vertical-align: middle;
 }
 
@@ -858,6 +871,16 @@ main p.has-text-centered {
   background: var(--surface-sunken);
   border-color: var(--line);
   color: var(--ink-2);
+}
+
+.message.is-warning {
+  background: transparent;
+}
+
+.message.is-warning .message-body {
+  background: var(--tag-warning-bg);
+  border-color: var(--tag-warning-ink);
+  color: var(--tag-warning-ink);
 }
 
 .dropdown-item {

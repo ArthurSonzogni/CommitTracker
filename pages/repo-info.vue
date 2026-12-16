@@ -68,7 +68,7 @@
             <tbody>
               <tr v-for="repo in sortedRepositories" :key="repo.name">
                 <td>
-                  <span class="tag" :style="{ backgroundColor: repo.color, color: getContrastColor(repo.color) }">
+                  <span class="tag" :style="{ backgroundColor: repo.color, color: textColorOn(repo.color) }">
                     {{ repo.name }}
                   </span>
                 </td>
@@ -117,7 +117,7 @@
         <div class="is-hidden-desktop">
           <div class="box mb-4 p-4" v-for="repo in sortedRepositories" :key="repo.name + '-mobile'">
             <div class="is-flex" style="justify-content: space-between; align-items: center; margin-bottom: var(--space-12);">
-              <span class="tag is-medium" :style="{ backgroundColor: repo.color, color: getContrastColor(repo.color) }">
+              <span class="tag is-medium" :style="{ backgroundColor: repo.color, color: textColorOn(repo.color) }">
                 {{ repo.name }}
               </span>
               <span v-if="formatMetadata(repo.dirname)" :class="['tag', getStateClass(repo.dirname)]">
@@ -186,6 +186,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue';
 import repositories_raw from '~/utils/repositories';
+import { textColorOn } from '~/utils/palette';
 import { useUrlState, urlCodecs } from '~/composables/useUrlState';
 
 const repositories = ref(structuredClone(repositories_raw));
@@ -280,15 +281,6 @@ function getStateClass(dirname: string) {
   if (meta.days < 2) return 'is-success';
   if (meta.days < 7) return 'is-warning';
   return 'is-danger';
-}
-
-function getContrastColor(hexColor: string) {
-  if (!hexColor) return '#000';
-  const r = parseInt(hexColor.slice(1, 3), 16);
-  const g = parseInt(hexColor.slice(3, 5), 16);
-  const b = parseInt(hexColor.slice(5, 7), 16);
-  const brightness = (r * 299 + g * 587 + b * 114) / 1000;
-  return brightness > 128 ? '#000' : '#fff';
 }
 
 function formatNumber(num: number | undefined) {

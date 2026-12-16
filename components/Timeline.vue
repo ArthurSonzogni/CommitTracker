@@ -359,8 +359,8 @@ watch(strip, (element) => {
 }
 
 .quarter-cell.is-full {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
   color: #fff;
 }
 

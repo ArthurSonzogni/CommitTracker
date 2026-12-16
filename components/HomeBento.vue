@@ -109,6 +109,7 @@
                 v-show="tile.x1 - tile.x0 >= 38 && tile.y1 - tile.y0 >= 22"
                 class="treemap-label"
                 :style="{
+                  color: tile.labelColor,
                   left: `${(tile.x0 / 300) * 100}%`,
                   top: `${(tile.y0 / 120) * 100}%`,
                   width: `${((tile.x1 - tile.x0) / 300) * 100}%`,
@@ -146,7 +147,7 @@
 <script setup lang="ts">
 import { hierarchy, treemap } from 'd3-hierarchy'
 import { fetchJson } from '~/utils/fetchJson'
-import { categoricalPalette } from '~/utils/palette'
+import { categoricalPalette, textColorOn } from '~/utils/palette'
 import repositories_stats from '../public/data/repositories_stats.json'
 
 const repositoryCount = Object.keys(repositories_stats).length;
@@ -220,6 +221,11 @@ const treemapColors = [
   categoricalPalette[1],
 ];
 type TreemapDatum = { name?: string, value?: number, group?: number, children?: TreemapDatum[] };
+// A translucent tile as it looks on the white card, to pick a readable label
+// color (on the dark card, white always reads).
+const overWhite = (hex: string, opacity: number) => '#' + [1, 3, 5]
+  .map(i => Math.round(255 - (255 - parseInt(hex.slice(i, i + 2), 16)) * opacity).toString(16).padStart(2, '0'))
+  .join('');
 const treemapTiles = treemap<TreemapDatum>()
   .size([300, 120])
   .paddingInner(1)(
@@ -256,11 +262,11 @@ const treemapTiles = treemap<TreemapDatum>()
     }).sum(d => d.value ?? 0)
   )
   .leaves()
-  .map((tile, index) => ({
-    ...tile,
-    color: treemapColors[tile.data.group ?? 0],
-    opacity: 0.85 - (index % 4) * 0.11,
-  }));
+  .map((tile, index) => {
+    const color = treemapColors[tile.data.group ?? 0];
+    const opacity = 0.85 - (index % 4) * 0.11;
+    return { ...tile, color, opacity, labelColor: textColorOn(overWhite(color, opacity)) };
+  });
 
 onMounted(async () => {
   // {developer: {year: commits}}
@@ -442,7 +448,6 @@ onMounted(async () => {
 
 .treemap-label {
   box-sizing: border-box;
-  color: #fff;
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 550;
@@ -454,6 +459,10 @@ onMounted(async () => {
   text-overflow: ellipsis;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
   white-space: nowrap;
+}
+
+:root[data-theme="dark"] .treemap-label {
+  color: #fff !important;
 }
 
 .bar {
