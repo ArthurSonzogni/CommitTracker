@@ -181,6 +181,12 @@
             </dl>
           </template>
 
+          <DeveloperActivityHeatmap
+            :commits="allCommits"
+            :years="activeYears"
+            :loading="!commitsLoaded"
+          />
+
           <h2 class="title">Timeline in {{ primaryRepository.name }}</h2>
           <div class="profile-chart">
             <DeveloperTimelineChart
@@ -247,6 +253,8 @@ const name = computed(() => String(route.params.name));
 const entry = shallowRef<Record<string, (number | string)[]> | null>(null);
 const badges = shallowRef<{ name: string, image: string }[]>([]);
 const primaryCommits = shallowRef<DeveloperCommit[]>([]);
+const allCommits = shallowRef<DeveloperCommit[]>([]);
+const commitsLoaded = ref(false);
 const repoBenchmark = shallowRef<{ lines: number | null; msg: number | null; tiny: number | null } | null>(null);
 const loaded = ref(false);
 
@@ -268,8 +276,10 @@ const load = async () => {
   const id = ++requestId;
   const devName = name.value;
   loaded.value = false;
+  commitsLoaded.value = false;
   badges.value = [];
   primaryCommits.value = [];
+  allCommits.value = [];
   repoBenchmark.value = null;
 
   const shard = await fetchJson(`/data/developers/${shardOf(devName)}.json`);
@@ -277,15 +287,18 @@ const load = async () => {
   entry.value = shard?.[devName] ?? null;
   loaded.value = true;
 
+  const topRepos = repositories.value;
   const primary = primaryRepository.value;
-  const [resolved, commitsRes, devOutput] = await Promise.all([
+  const [resolved, commitsByRepo, devOutput] = await Promise.all([
     fetchResolvedDeveloperBadges(devName),
-    primary ? $chromiumData(primary.dirname, devName) : Promise.resolve({ developer: devName, data: [] }),
+    Promise.all(topRepos.map(r => $chromiumData(r.dirname, devName))),
     primary ? fetchDevOutput() : Promise.resolve(null),
   ]);
   if (id !== requestId) return;
   badges.value = resolved;
-  primaryCommits.value = commitsRes.data;
+  primaryCommits.value = commitsByRepo[0]?.data ?? [];
+  allCommits.value = commitsByRepo.flatMap(r => r.data);
+  commitsLoaded.value = true;
 
   if (primary && devOutput?.repositories) {
     const repo = devOutput.repositories.find((r: any) => r.dirname === primary.dirname);

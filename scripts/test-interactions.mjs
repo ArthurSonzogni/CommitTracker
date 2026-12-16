@@ -259,6 +259,34 @@ const tests = [
     `,
   },
   {
+    name: 'developer profile: daily and weekly activity heatmap toggles authored/reviewed/both',
+    url: 'developers/arthursonzogni',
+    run: `
+      const ready = await __t.until(() =>
+        document.querySelectorAll('.developer-activity rect.day-cell').length >= 365 &&
+        document.querySelectorAll('.developer-activity rect.week-cell').length >= 52 &&
+        document.querySelectorAll('.developer-activity .week-year-row').length > 1, 20000);
+      const bothSummary = document.querySelector('.activity-summary')?.textContent?.trim() ?? '';
+      __t.byText('.developer-activity .segmented-option', 'Authored').click();
+      const authoredOk = await __t.until(() =>
+        (document.querySelector('.activity-summary')?.textContent ?? '').includes('authored commit'), 5000);
+      const authoredSummary = document.querySelector('.activity-summary')?.textContent?.trim() ?? '';
+      __t.byText('.developer-activity .segmented-option', 'Reviewed').click();
+      const reviewedOk = await __t.until(() =>
+        (document.querySelector('.activity-summary')?.textContent ?? '').includes('review'), 5000);
+      const reviewedSummary = document.querySelector('.activity-summary')?.textContent?.trim() ?? '';
+      const secondYearRow = document.querySelectorAll('.developer-activity .week-year-row')[1];
+      const targetYear = secondYearRow?.querySelector('.year-label')?.textContent?.trim() ?? '';
+      secondYearRow?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      const switchedOk = await __t.until(() =>
+        document.querySelector('.developer-activity .block-year')?.textContent?.trim() === targetYear, 5000);
+      return {
+        ok: !!ready && !!authoredOk && !!reviewedOk && !!switchedOk,
+        detail: bothSummary + ' | ' + authoredSummary + ' | ' + reviewedSummary + ' | year=' + targetYear,
+      };
+    `,
+  },
+  {
     name: 'individuals: empty state suggests developers',
     url: 'individuals',
     run: `
