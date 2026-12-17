@@ -12,6 +12,7 @@
       <g ref="content">
         <g ref="milestonesGroup" />
         <g ref="endLabelsGroup" />
+        <g ref="directLabelsGroup" />
         <g ref="tooltip" />
         <g ref="legend" />
       </g>
@@ -52,6 +53,7 @@ const tooltip = ref<SVGGElement | null>(null);
 const legend = ref<SVGGElement | null>(null);
 const milestonesGroup = ref<SVGGElement | null>(null);
 const endLabelsGroup = ref<SVGGElement | null>(null);
+const directLabelsGroup = ref<SVGGElement | null>(null);
 const releaseAxis = ref<SVGGElement | null>(null);
 
 interface Point {
@@ -79,7 +81,19 @@ const props = defineProps({
   // { date, label, color?, anchor?: 'start' | 'end', pill?: boolean, yRatio?: number }.
   milestones: { type: Array, default: () => [] },
   animate: { type: Boolean, default: true },
+  // Name each line at its end, so the lines can be told apart without color.
+  // Only with 2+ lines, on a wide enough chart, and when they fit vertically.
+  directLabels: { type: Boolean, default: true },
 });
+
+// Direct labels: at most this many characters, and only on charts wide enough.
+const DIRECT_LABEL_CHARS = 18;
+const DIRECT_LABEL_MIN_WIDTH = 560;
+const DIRECT_LABEL_GAP = 13;
+// The chart toolbar (PNG, SVG, CSV) covers the top right: labels start below it.
+const DIRECT_LABEL_TOP = 30;
+const directLabelText = (label: string) =>
+  label.length > DIRECT_LABEL_CHARS ? label.slice(0, DIRECT_LABEL_CHARS - 1) + "…" : label;
 const formatValue = d => props.formatter ? props.formatter(d) : "" + d;
 const milestoneWidthCache = new Map<string, number>();
 
@@ -182,6 +196,15 @@ const render = () => {
 
   const width = lastWidth || container.value?.clientWidth || 0;
   const height = lastHeight || container.value?.clientHeight || 0;
+  const showDirectLabels = props.directLabels
+    && activeSeriesList.length >= 2
+    && width >= DIRECT_LABEL_MIN_WIDTH
+    && activeSeriesList.length * DIRECT_LABEL_GAP <= height - margin.top - margin.bottom - DIRECT_LABEL_TOP;
+  if (showDirectLabels) {
+    // Room on the right for the longest name (11px semibold, ~6.6px a letter).
+    const longest = max(activeSeriesList, d => directLabelText(d.label).length) ?? 0;
+    margin.right = Math.max(margin.right, 12 + Math.ceil(longest * 6.6));
+  }
   const innerWidth = Math.max(0, width - margin.left - margin.right);
   const innerHeight = Math.max(0, height - margin.top - margin.bottom);
 
@@ -554,6 +577,46 @@ const render = () => {
         .style("stroke", d => d.color)
         .attr("stroke-width", 1)
         .attr("opacity", 0.96);
+    });
+
+  // Direct labels, pushed apart vertically so that they never overlap.
+  const direct = showDirectLabels
+    ? activeSeriesList
+      .map(d => {
+        const last = [...d.values].reverse().find(defined);
+        return last && { key: d.label, text: directLabelText(d.label), color: colorFor(d), px: x(last.x), py: y(last.y as number) };
+      })
+      .filter((d): d is NonNullable<typeof d> => !!d)
+      .sort((a, b) => a.py - b.py)
+      .map(d => ({ ...d, ty: Math.max(d.py, DIRECT_LABEL_TOP) }))
+    : [];
+  for (let i = 1; i < direct.length; i++) {
+    direct[i].ty = Math.max(direct[i].ty, direct[i - 1].ty + DIRECT_LABEL_GAP);
+  }
+  for (let i = direct.length - 1; i >= 0; i--) {
+    const limit = i === direct.length - 1 ? innerHeight : direct[i + 1].ty - DIRECT_LABEL_GAP;
+    direct[i].ty = Math.min(direct[i].ty, limit);
+  }
+
+  select(directLabelsGroup.value)
+    .selectAll<SVGGElement, (typeof direct)[number]>(".direct-label")
+    .data(direct, d => d.key)
+    .join(enter => {
+      const g = enter.append("g").attr("class", "direct-label");
+      g.append("path").attr("fill", "none").attr("stroke-width", 1);
+      g.append("text").attr("font-size", "11px").attr("font-weight", "600");
+      return g;
+    })
+    .call(g => {
+      g.select("path")
+        .attr("d", d => `M${d.px + 2},${d.py}L${innerWidth + 4},${d.ty}`)
+        .style("stroke", d => d.color)
+        .attr("opacity", 0.6);
+      g.select("text")
+        .attr("x", innerWidth + 6)
+        .attr("y", d => d.ty + 4)
+        .text(d => d.text)
+        .style("fill", d => seriesTextColor(d.color));
     });
 
   const legendItems = select(legend.value)

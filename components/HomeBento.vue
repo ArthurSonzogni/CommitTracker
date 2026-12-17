@@ -33,6 +33,7 @@
                   :d="developer.path"
                   fill="none"
                   :stroke="categoricalPalette[index]"
+                  :stroke-dasharray="lineDashes[index]"
                   stroke-width="2"
                   vector-effect="non-scaling-stroke"
                   stroke-linejoin="round"
@@ -40,7 +41,9 @@
               </svg>
               <ul class="bento-legend">
                 <li v-for="(developer, index) in topDevelopers" :key="developer.name">
-                  <span class="dot" :style="{ background: categoricalPalette[index] }"></span>
+                  <svg class="swatch" viewBox="0 0 16 4" aria-hidden="true">
+                    <line x1="0" y1="2" x2="16" y2="2" :stroke="categoricalPalette[index]" :stroke-dasharray="lineDashes[index]" stroke-width="2" />
+                  </svg>
                   {{ developer.name }}
                 </li>
               </ul>
@@ -148,6 +151,9 @@
 import { hierarchy, treemap } from 'd3-hierarchy'
 import { fetchJson } from '~/utils/fetchJson'
 import { categoricalPalette, textColorOn } from '~/utils/palette'
+
+// Solid, dashed, dotted: the lines differ by more than their color.
+const lineDashes = ['', '6 3', '2 3']
 import repositories_stats from '../public/data/repositories_stats.json'
 
 const repositoryCount = Object.keys(repositories_stats).length;
@@ -488,10 +494,12 @@ onMounted(async () => {
   gap: var(--space-4);
 }
 
-.dot {
-  border-radius: 50%;
-  height: 0.5rem;
-  width: 0.5rem;
+/* Beats the chart rules above (.bento-preview svg). */
+.is-individuals .bento-legend .swatch {
+  flex: none;
+  height: 0.25rem;
+  min-height: 0;
+  width: 1rem;
 }
 
 .bento-caption {

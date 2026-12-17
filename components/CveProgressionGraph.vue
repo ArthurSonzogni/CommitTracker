@@ -10,10 +10,11 @@
       <g ref="axis_y2_ref"></g>
 
       <g>
-        <rect x="45" y="10" width="10" height="10" fill="var(--series-1)"></rect>
+        <!-- Line swatches, solid and dashed like the lines: not only color. -->
+        <line x1="40" y1="15" x2="56" y2="15" stroke="var(--series-1)" stroke-width="2"></line>
         <text x="60" y="20" fill="var(--ink)">Historical</text>
         <template v-if="projection">
-          <rect x="45" y="30" width="10" height="10" fill="var(--series-2)"></rect>
+          <line x1="40" y1="35" x2="56" y2="35" stroke="var(--series-2)" stroke-width="2" stroke-dasharray="5,3"></line>
           <text x="60" y="40" fill="var(--ink)">Projection</text>
         </template>
       </g>
