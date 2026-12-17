@@ -158,6 +158,8 @@ const onKeydown = (event: KeyboardEvent) => {
 }
 
 .taginput-container .tag {
+  /* Nested corners: the field's radius (9px) minus the ~7px around the tag. */
+  border-radius: 2px;
   gap: var(--space-4);
   margin: 0;
 }

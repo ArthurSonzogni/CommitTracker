@@ -9,6 +9,17 @@ function resolveCssVars(value: string, rootStyle: CSSStyleDeclaration): string {
   });
 }
 
+// Computed colors from color-mix() come out as color(srgb r g b / a), with
+// channels from 0 to 1, which design tools reading the SVG may not support.
+const SRGB_RE = /color\(srgb ([\d.e-]+) ([\d.e-]+) ([\d.e-]+)(?: \/ ([\d.e-]+))?\)/g;
+
+function toRgb(value: string): string {
+  return value.replace(SRGB_RE, (_match, r: string, g: string, b: string, a?: string) => {
+    const [R, G, B] = [r, g, b].map(c => Math.round(Math.min(1, Math.max(0, Number(c))) * 255));
+    return a === undefined ? `rgb(${R}, ${G}, ${B})` : `rgba(${R}, ${G}, ${B}, ${Number(a)})`;
+  });
+}
+
 function inlineSvgStyles(source: SVGSVGElement, clone: SVGSVGElement, rootStyle: CSSStyleDeclaration) {
   const sourceEls = [source, ...Array.from(source.querySelectorAll("*"))];
   const cloneEls = [clone, ...Array.from(clone.querySelectorAll("*"))];
@@ -51,7 +62,7 @@ function inlineSvgStyles(source: SVGSVGElement, clone: SVGSVGElement, rootStyle:
     const parts: string[] = [];
     for (const prop of visualProps) {
       const val = cs.getPropertyValue(prop);
-      if (val) parts.push(`${prop}:${val}`);
+      if (val) parts.push(`${prop}:${toRgb(val)}`);
     }
     if (parts.length) {
       dst.setAttribute("style", parts.join(";"));

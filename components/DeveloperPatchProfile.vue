@@ -317,6 +317,9 @@ const trendAxisFormat = (v: number) => intFmt.format(v);
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-8) var(--space-16);
+  /* On phones, the segmented controls scroll instead of widening the page. */
+  max-width: 100%;
+  min-width: 0;
 }
 
 .profile-note {
