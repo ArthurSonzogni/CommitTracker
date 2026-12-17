@@ -655,7 +655,7 @@ section {
   height: 1em;
   background-size: 100% 100%;
   background-repeat: no-repeat;
-  border: 1px solid #ccc;
+  border: 1px solid var(--line-strong);
   border-radius: 2px;
   margin-right: 0.5em;
   vertical-align: middle;

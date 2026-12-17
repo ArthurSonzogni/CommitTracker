@@ -299,7 +299,7 @@ useSeoMeta({
   .content {
     border-radius: 0.5em;
     padding: 0.5em;
-    background: linear-gradient(90deg, #f0f0f0 0%, #f0f0f0 80%, #f0f0f000 95%);
+    background: linear-gradient(90deg, var(--surface-sunken) 0%, var(--surface-sunken) 80%, transparent 95%);
 
     .header {
       margin: 0.5em;
@@ -343,7 +343,7 @@ useSeoMeta({
 }
 
 .delta {
-  color: #888;
+  color: var(--muted);
   font-size: 0.8em;
 }
 

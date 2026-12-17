@@ -16,6 +16,7 @@
   --faint: #757582;
   --line: #e7e7ec;
   --line-strong: #d6d6de;
+  --line-hover: #c4c4ce;
 
   --accent: #6e56cf;
   --accent-hover: #5f47c0;
@@ -25,7 +26,14 @@
   /* Solid fills under white text (primary buttons): 4.5:1 or more. */
   --accent-fill: var(--accent);
   --accent-fill-hover: var(--accent-hover);
-  --ring: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+  --ring: 0 0 0 3px var(--accent-20);
+  /* Steps of the accent, see-through, for tints, bars and lines: pick one
+   * instead of mixing a new strength. Defined here, they follow the dark
+   * theme's --accent too. */
+  --accent-10: color-mix(in srgb, var(--accent) 10%, transparent);
+  --accent-20: color-mix(in srgb, var(--accent) 20%, transparent);
+  --accent-40: color-mix(in srgb, var(--accent) 40%, transparent);
+  --accent-70: color-mix(in srgb, var(--accent) 70%, transparent);
 
   /* CVE severities. High and Critical differ by lightness, not only by hue,
    * to stay apart for color blind people. */
@@ -88,6 +96,7 @@
 
   /* Illustrations drawn on a white background. */
   --illustration-filter: none;
+  --illustration-blend: normal;
 
   /* Sequential ramp end, from --surface-sunken (e.g. calendar heatmap). */
   --heat-high: #1c5cab;
@@ -117,15 +126,16 @@
   --faint: #7e7e8b;
   --line: #2a2a32;
   --line-strong: #3b3b45;
+  --line-hover: #4e4e5a;
 
   --accent: #8b78e6;
   --accent-hover: #9d8cf0;
   --accent-ink: #c6bbff;
-  --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
-  --accent-line: color-mix(in srgb, var(--accent) 40%, transparent);
+  --accent-soft: var(--accent-20);
+  --accent-line: var(--accent-40);
   --accent-fill: #6e56cf;
   --accent-fill-hover: #765fd9;
-  --ring: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
+  --ring: 0 0 0 3px var(--accent-40);
   --nav-bg: color-mix(in srgb, var(--accent) 45%, var(--bg));
   --severity-high: #d95926;
   --severity-critical: #ff8fb8;
@@ -150,6 +160,8 @@
   --tag-success-bg: rgba(27, 175, 122, 0.16);
   --tag-success-ink: #6fd3a8;
   --illustration-filter: invert(1) hue-rotate(180deg);
+  /* Inverted, the white background turns black: let the card show through. */
+  --illustration-blend: lighten;
   --heat-high: #86b6ef;
   --tooltip-bg: #2a2a32;
 
@@ -755,7 +767,7 @@ main p.has-text-centered {
 .input:hover,
 .textarea:hover,
 .select select:hover {
-  border-color: #c4c4ce;
+  border-color: var(--line-hover);
 }
 
 .input:focus,

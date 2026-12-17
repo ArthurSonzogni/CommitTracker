@@ -438,6 +438,7 @@ onMounted(async () => {
 .bento-preview.is-image img {
   filter: var(--illustration-filter);
   max-height: 15.5rem;
+  mix-blend-mode: var(--illustration-blend);
   object-fit: contain;
   width: 100%;
 }

@@ -219,7 +219,7 @@ svg {
 }
 
 .latest .iqr {
-  stroke: color-mix(in srgb, var(--accent) 40%, transparent);
+  stroke: var(--accent-40);
 }
 
 .latest .median {

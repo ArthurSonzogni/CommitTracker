@@ -190,7 +190,7 @@ const selectedDays = computed(() =>
 const data = computed(() => [
   {
     label: 'Page view',
-    color: 'color-mix(in srgb, var(--accent) 45%, transparent)',
+    color: 'var(--accent-40)',
     strokeWidth: 1.25,
     values: selectedDays.value.map(day => ({ x: new Date(day.date), y: day.hits })),
   },

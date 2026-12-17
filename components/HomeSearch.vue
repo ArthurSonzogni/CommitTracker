@@ -80,7 +80,7 @@ const onSearchKeydown = (event: KeyboardEvent) => {
 }
 
 .home-search-field:hover {
-  border-color: #c4c4ce;
+  border-color: var(--line-hover);
 }
 
 .is-open .home-search-field {

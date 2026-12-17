@@ -495,7 +495,7 @@ const hideTooltip = () => {
 }
 
 .week-year-row.is-selected .year-row-bg {
-  fill: color-mix(in srgb, var(--accent) 8%, transparent);
+  fill: var(--accent-10);
 }
 
 .week-year-row.is-selected .year-label {

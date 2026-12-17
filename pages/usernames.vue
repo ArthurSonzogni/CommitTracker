@@ -1140,7 +1140,7 @@ onMounted(refresh);
 }
 
 .hist-row:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  background: var(--accent-10);
 }
 
 .hist-row:disabled {
@@ -1168,7 +1168,7 @@ onMounted(refresh);
 
 .hist-bar-fill {
   height: 100%;
-  background: color-mix(in srgb, var(--accent) 72%, transparent);
+  background: var(--accent-70);
   border-radius: 4px;
   transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s ease;
 }
@@ -1374,7 +1374,7 @@ onMounted(refresh);
 .az-bar {
   width: 100%;
   border-radius: 3px 3px 0 0;
-  background: color-mix(in srgb, var(--accent) 68%, transparent);
+  background: var(--accent-70);
   transition: height 0.3s ease, background-color 0.15s ease;
 }
 
