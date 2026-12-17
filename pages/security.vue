@@ -862,6 +862,9 @@ onMounted(loadSecurity);
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-8);
+  /* On phones, the segmented controls scroll instead of widening the page. */
+  max-width: 100%;
+  min-width: 0;
 }
 
 .cna-callout {

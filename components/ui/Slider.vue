@@ -16,7 +16,7 @@
         v-for="(thumb, index) in values"
         :key="index"
         class="ui-slider-thumb-wrapper"
-        :style="{ left: percent(thumb) + '%' }">
+        :style="{ left: percent(thumb) + '%', '--thumb-percent': percent(thumb) }">
         <span
           v-if="tooltip && (tooltipAlways || dragging === index || focused === index)"
           class="ui-slider-tooltip">
@@ -336,7 +336,9 @@ const onKeydown = (index: number, event: KeyboardEvent) => {
   padding: var(--space-4) var(--space-8);
   pointer-events: none;
   position: absolute;
-  transform: translateX(-50%);
+  /* Centered in the middle, flush with the ends at the ends, so it never
+   * sticks out of the slider. The arrow follows the thumb. */
+  transform: translateX(calc(-1% * var(--thumb-percent, 50)));
   white-space: nowrap;
 }
 
@@ -344,7 +346,7 @@ const onKeydown = (index: number, event: KeyboardEvent) => {
   border: 4px solid transparent;
   border-top-color: var(--tooltip-bg);
   content: "";
-  left: 50%;
+  left: calc(1% * var(--thumb-percent, 50));
   margin-left: calc(-1 * var(--space-4));
   position: absolute;
   top: 100%;

@@ -90,7 +90,7 @@ defineProps<{
 
 @media (max-width: 760px) {
   .extremes-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -118,6 +118,7 @@ defineProps<{
 }
 
 .extreme-handle {
+  min-width: 0;
   font-family: var(--font-mono);
   font-size: 0.84rem;
   color: var(--accent-ink);
