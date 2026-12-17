@@ -49,6 +49,13 @@
   --space-64: 4rem;
   --space-96: 6rem;
   --space-128: 8rem;
+  /* Control heights: small (chips, segmented options), default (buttons,
+   * inputs, selects), large. Controls side by side share one. */
+  --control-sm: 2rem;
+  --control-md: 2.5rem;
+  --control-lg: 3rem;
+  /* Smallest tap area on touch screens. */
+  --tap-target: 2.75rem;
   /* Side margin of the page, shared by every page, the navbar and the footer. */
   --gutter: var(--space-16);
 
@@ -332,6 +339,21 @@ h2.title:not(.is-1):not(.is-2):not(.is-3):not(.is-4):not(.is-5):not(.is-6) {
   max-width: 1280px;
 }
 
+/* Touch screens: controls shorter than a finger get an invisible tap area of
+ * --tap-target, without changing their look. */
+@media (pointer: coarse) {
+  .button:not(.is-loading)::after,
+  .chip::after,
+  .segmented-option::after {
+    bottom: min(0px, calc((100% - var(--tap-target)) / 2));
+    content: "";
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: min(0px, calc((100% - var(--tap-target)) / 2));
+  }
+}
+
 /* Readable line length: paragraphs stop at about 70 characters, while charts
  * and tables keep the full width. */
 main p {
@@ -359,7 +381,7 @@ main p.has-text-centered {
   color: var(--ink);
   font-size: 0.875rem;
   font-weight: 540;
-  height: 2.25rem;
+  height: var(--control-md);
   padding: 0 var(--space-16);
   transition: background 0.15s, border-color 0.15s, box-shadow 0.15s, color 0.15s;
 }
@@ -379,12 +401,12 @@ main p.has-text-centered {
 .button.is-small {
   border-radius: var(--radius-sm);
   font-size: 0.8rem;
-  height: 1.85rem;
+  height: var(--control-sm);
 }
 
 .button.is-medium {
   font-size: 0.95rem;
-  height: 2.6rem;
+  height: var(--control-lg);
 }
 
 .button.is-primary,
@@ -524,7 +546,8 @@ main p.has-text-centered {
   font-size: 0.85rem;
   font-weight: 540;
   gap: var(--space-4);
-  height: 1.875rem;
+  /* With the track's padding: --control-md, like the inputs. */
+  height: calc(var(--control-md) - 2 * var(--space-4));
   padding: 0 var(--space-12);
   position: relative;
   transition: background 0.15s, box-shadow 0.15s, color 0.15s, transform 0.1s;
@@ -579,7 +602,7 @@ main p.has-text-centered {
   font-size: 0.85rem;
   font-weight: 520;
   gap: var(--space-4);
-  height: 2rem;
+  height: var(--control-sm);
   padding: 0 var(--space-12);
   position: relative;
   transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.1s;
@@ -615,7 +638,8 @@ main p.has-text-centered {
   color: var(--muted);
   font-size: 0.8rem;
   font-weight: 540;
-  height: 1.75rem;
+  /* With the track's padding: --control-md, like the inputs. */
+  height: calc(var(--control-md) - 2 * var(--space-4));
   padding: 0 var(--space-12);
 }
 
@@ -725,7 +749,7 @@ main p.has-text-centered {
 .input,
 .select select,
 .select:not(.is-multiple) {
-  height: 2.25rem;
+  height: var(--control-md);
 }
 
 .input:hover,

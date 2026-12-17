@@ -619,7 +619,7 @@ section {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-8) var(--space-24);
-  min-height: 2.25rem;
+  min-height: var(--control-md);
 }
 
 .treemap-header {

@@ -336,6 +336,11 @@ onBeforeUnmount(() => {
   gap: var(--space-8) var(--space-16);
 }
 
+/* As tall as the developer input they sit next to. */
+.developers-row .chip {
+  height: var(--control-md);
+}
+
 /* Elevated when the content scrolls under them. */
 html[data-scrolltop= "1"] .sticky.top {
   box-shadow: 0 10px 24px -14px color-mix(in srgb, black 30%, transparent);

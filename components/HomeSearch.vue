@@ -98,7 +98,7 @@ const onSearchKeydown = (event: KeyboardEvent) => {
   color: var(--ink);
   flex: 1;
   font-size: 0.95rem;
-  height: 2.85rem;
+  height: var(--control-lg);
   min-width: 0;
   outline: none;
 }

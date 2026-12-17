@@ -933,7 +933,8 @@ onMounted(refresh);
 
 .search-input {
   width: 100%;
-  padding: var(--space-8) var(--space-32) var(--space-8) var(--space-32);
+  height: var(--control-md);
+  padding: 0 var(--space-32);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   background: var(--surface-sunken);

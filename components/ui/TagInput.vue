@@ -153,7 +153,7 @@ const onKeydown = (event: KeyboardEvent) => {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-4);
-  min-height: 2.25rem;
+  min-height: var(--control-md);
   padding: var(--space-4) var(--space-8);
 }
 
