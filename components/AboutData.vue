@@ -5,7 +5,7 @@
       <UiIcon name="information-outline" size="small" />
       <span>{{ title }}</span>
     </button>
-    <UiModal v-model="dialog" :width="720">
+    <UiModal v-model="dialog" :width="560">
       <div class="card">
         <div class="card-content">
           <p class="title is-4">{{ title }}</p>

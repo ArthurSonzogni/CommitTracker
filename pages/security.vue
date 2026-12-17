@@ -457,6 +457,13 @@ onMounted(loadSecurity);
   font-weight: 620;
 }
 
+/* 8px between tap targets, so a finger doesn't hit the neighbor. */
+.repo-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
 .repo-pill-label {
   font-weight: 640;
 }

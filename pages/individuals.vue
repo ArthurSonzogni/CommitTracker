@@ -54,6 +54,11 @@
       <template v-else>
       <section class="section">
         <div class="container">
+          <p v-if="missingDevelopers.length" class="missing-note">
+            No commits or reviews from
+            <strong>{{ missingDevelopers.join(", ") }}</strong>
+            in {{ summary }}. Check the spelling, or pick other repositories.
+          </p>
           <h2 class="title">Counts</h2>
           <TimelineCount
             basic
@@ -208,10 +213,15 @@ const {
   dates: urlCodecs.dateRange("2000-01-01"),
 });
 
-const { raw } = useDeveloperCommits({
+const { raw, loading } = useDeveloperCommits({
   repo: repositories,
   developers,
 });
+
+// Picked developers with nothing in the selected repositories.
+const missingDevelopers = computed(() =>
+  loading.value ? [] : raw.value.filter(entry => entry.data.length === 0).map(entry => entry.developer),
+);
 
 const summary = computed(() =>
   listSummary(repositoryNames(repositories.value), "repositories"),
@@ -292,6 +302,14 @@ onBeforeUnmount(() => {
 .suggestions .button {
   border-radius: 999px;
   gap: var(--space-4);
+}
+
+.missing-note {
+  background: var(--tag-warning-bg);
+  border-radius: var(--radius-lg);
+  color: var(--tag-warning-ink);
+  margin-bottom: var(--space-24);
+  padding: var(--space-12) var(--space-16);
 }
 
 .chips {

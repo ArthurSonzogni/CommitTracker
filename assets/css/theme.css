@@ -480,7 +480,8 @@ main p.has-text-centered {
   align-items: flex-end;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-16) var(--space-24);
+  /* Wrapped fields too: 24px apart, 3x the 8px between a label and its field. */
+  gap: var(--space-24);
   margin-bottom: var(--space-16);
 }
 

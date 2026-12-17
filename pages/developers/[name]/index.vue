@@ -559,6 +559,18 @@ useSeoMeta({
   gap: var(--space-8);
 }
 
+/* On phones, the main button takes the rest of the row. */
+@media (max-width: 600px) {
+  .profile-actions {
+    width: 100%;
+  }
+
+  .profile-actions .button.is-primary {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
 .profile-stats {
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);

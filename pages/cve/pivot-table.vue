@@ -539,6 +539,13 @@ watch(
   }
 }
 
+/* Fields 24px apart, 3x the 8px between a label and its field. */
+#widget-colum {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
 #table-column {
   flex: 1;
   max-width: 100%;

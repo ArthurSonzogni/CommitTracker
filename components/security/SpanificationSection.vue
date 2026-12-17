@@ -247,7 +247,7 @@
               all 6 repositories.
             </p>
           </div>
-          <div class="chips">
+          <div class="chips repo-chips">
             <button
               v-for="r in activeSpanScope.repos"
               :key="r.repo"

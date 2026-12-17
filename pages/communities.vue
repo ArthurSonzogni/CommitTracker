@@ -18,7 +18,7 @@
             <button type="button" class="button is-info" @click="view" v-if="!displayPlaceholder">
               <span>View</span>
             </button>
-            <button type="button" class="button is-info is-light" @click="download" v-if="!displayPlaceholder">
+            <button type="button" class="button" @click="download" v-if="!displayPlaceholder">
               Download
             </button>
             <AboutData modal>

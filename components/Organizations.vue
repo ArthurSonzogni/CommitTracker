@@ -1,6 +1,10 @@
 <template>
   <div class="main">
-    <div v-if="chart == 'line'" style="aspect-ratio: 16/9;">
+    <p v-if="isEmpty" class="empty-note">
+      Nothing to show for this selection: no commits match these organizations
+      and repositories. Pick others on the left.
+    </p>
+    <div v-else-if="chart == 'line'" style="aspect-ratio: 16/9;">
       <LineChart
         class="line-chart"
         :data="line_chart_data"
@@ -9,7 +13,7 @@
     </div>
 
     <BarChart
-      v-if="chart == 'bar'"
+      v-else-if="chart == 'bar'"
       :timeLabel="timeLabel"
       :valueLabel="metric == 'commit' ? 'Commits' : 'Contributors'"
       :formatter="formatter"
@@ -20,7 +24,7 @@
       <UiField>
         <button type="button" class="button" @click="download = true"> Download </button>
 
-        <UiModal v-model="download" :width="640">
+        <UiModal v-model="download" :width="560">
           <div class="card">
             <div class="card-content">
               <div class="media">
@@ -103,6 +107,8 @@ organizationsColor.set("Google", "hsl(210, 99%, 45%)");
 organizationsColor.set("Others", "hsl(0, 0%, 50%)");
 
 const bar_chart_data = shallowRef<BarBucket[]>([]);
+// Loaded, but nothing matches the selection: say so instead of a skeleton.
+const isEmpty = ref(false);
 const line_chart_data = shallowRef<LineSeries[]>([]);
 const download = ref(false);
 const formatter = ref<(n: number) => string>(format(",d"));
@@ -306,6 +312,7 @@ const refresh = async () => {
   if (id !== requestId) {
     return;
   }
+  isEmpty.value = !Object.values(data).some(row => Object.values(row).some(v => v > 0));
 
   formatter.value =
     props.display == "percent"
@@ -448,6 +455,13 @@ onMounted(() => {
 </script>
 
 <style scoped>
+.empty-note {
+  background: var(--surface-sunken);
+  border-radius: var(--radius-lg);
+  color: var(--muted);
+  padding: var(--space-24);
+}
+
 .line-chart {
   margin-top: var(--space-32);
 }

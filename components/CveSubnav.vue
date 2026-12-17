@@ -38,7 +38,7 @@ const TABS = [
 .cve-subnav-links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-4);
+  gap: var(--space-8);
   padding: var(--space-8) 0;
 }
 

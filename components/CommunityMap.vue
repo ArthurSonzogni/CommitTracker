@@ -622,7 +622,7 @@ onUnmounted(() => {
 
 .map-zoom {
   display: flex;
-  gap: var(--space-4);
+  gap: var(--space-8);
   margin-left: auto;
 }
 
